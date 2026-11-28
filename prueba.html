@@ -3230,6 +3230,7 @@ Quien habla en árabe tiene el árabe como lengua materna: "Árabe: nativo" siem
 // títulos españoles o "en curso" cuando se dejaron, y puestos mal traducidos
 const REGLAS_CALIDAD = `
 REGLAS DE CALIDAD (obligatorias):
+- Nombre y apellidos de la persona con la misma ortografía con la que se dictaron (nunca "Ospina" → "Ospiña").
 - Ningún dato inventado: ni nombres de centros o empresas ("Centro de Formación Profesional", "Escuela X"), ni años, ni fechas como "verano 2025", ni categorías del carnet. Si no se dijo, se deja vacío o solo con lo que se sepa. Los ejemplos de estas instrucciones nunca son datos de la persona: no copies de ellos ningún nombre, email ni teléfono.
 - Nada coloquial en el CV: "lo que haga falta", "cuando sea" → "Total"; "tout de suite" / "right away" → "Inmediata"; "a temps plein" / "full time" → "Jornada completa".
 - Sin barras de género ("Limpiador/a", "Profesor/a"): el puesto en el género de la persona (por su nombre o por cómo habla). Si de verdad no se sabe, en masculino.
@@ -3273,6 +3274,8 @@ const PROMPT_REVISION = `Eres un traductor profesional especializado en currícu
 - Nombre de la persona y email en el alfabeto del CV; el email solo con caracteres latinos válidos.
 - Si el perfil da un número de años de experiencia que no cuadra con las fechas, corrígelo o quítalo. Un trabajo que sigue en curso nunca termina en el año actual: usa la palabra de "actualidad" del idioma del CV.
 - La disponibilidad nunca es solo "Sí": escribe lo que se dijo (ej. "Total", "Mañanas"). Quita del perfil lo que no se dijo ("incorporación inmediata", "coordinar equipos"…) y cambia cada habilidad que suponga una máquina, permiso o programa que no se mencionó por otra que sí se deduzca de lo dicho. Nunca escribas "(sin especificar)" ni similares: si no se dijo la empresa, deja solo lo que se sepa (ej. "Hotel", la ciudad).
+- Nunca cambies la ortografía del nombre y los apellidos de la persona.
+- Siglas de títulos extranjeros (CAP, BEP, BFEM, WAEC, Matric, Intermediate, SENA…) nunca solas: equivalente en el idioma del CV y la sigla con el país entre paréntesis (ej. "Formación Profesional de Grado Medio en Albañilería (CAP, Francia)").
 - Estudios hechos en otro país: su equivalente con el país entre paréntesis (ej. "Bachillerato (Ucrania)"); "sin finalizar" si no lo terminó o no tiene el título (nunca "en curso" si lo dejó), y nunca de un nivel superior al que dijo.
 - Cada trabajo, en la ciudad o el país donde se dijo que se hizo (nunca en otro); empresas tal como se dijeron, sin cambiarlas por otra palabra parecida; ciudades de España con su nombre oficial.
 - Idiomas: el idioma en el que habló la persona es su lengua materna salvo que dijera otro nivel para él; un nivel dicho tras una lista es solo del último idioma.
@@ -3628,9 +3631,24 @@ function numerosVascosACifras(texto){
   return salida.join(" ");
 }
 
+// Teléfono dictado en trozos ("6 6 9 45 21 38", "612-34-56-78"): se junta en un solo número.
+// La IA a veces añadía o se comía una cifra al juntarlos ella.
+function unirTelefonos(texto){
+  return texto
+    .replace(/(\d) un[oa] (?=\d)/gi, "$1 1 ")
+    .replace(/(?<![\d+])\d{1,3}(?:[ .-]\d{1,3}){2,8}(?!\d)/g, m => {
+      const d = m.replace(/\D/g, "");
+      return d.length === 9 && /^[6789]/.test(d) ? formatearTelefono(d) : m;
+    });
+}
+
 // Se prepara el dictado antes de mandarlo a la IA, según el idioma en que se habló
 function prepararDictado(texto){
-  return idiomaActual === "ar" ? anosArabesACifras(texto) : idiomaActual === "eu" ? numerosVascosACifras(texto) : texto;
+  if (!texto) return texto;
+  const t = idiomaActual === "ar" ? anosArabesACifras(texto)
+          : idiomaActual === "eu" ? numerosVascosACifras(texto)
+          : numerosEnCifras(texto);  // castellano (en otros idiomas no cambia nada)
+  return unirTelefonos(t);
 }
 
 // Teléfonos españoles siempre agrupados igual: 612 345 678 (con +34 delante si se dijo)
@@ -3773,6 +3791,12 @@ function filtrarOtrosHTML(html){
     }
   });
 
+  // CV en euskera: la IA dejaba a veces el nivel de idioma en castellano ("euskara nativo")
+  if (idiomaCVDestino === "eu"){
+    const NIVELES_EU = { nativo: "ama-hizkuntza", nativa: "ama-hizkuntza", avanzado: "maila aurreratua", intermedio: "erdi-maila", básico: "oinarrizko maila", basico: "oinarrizko maila" };
+    const w = document.createTreeWalker(div, NodeFilter.SHOW_TEXT); let t;
+    while ((t = w.nextNode())) t.nodeValue = t.nodeValue.replace(/\b(nativ[oa]|avanzado|intermedio|b[áa]sico)\b/gi, m => NIVELES_EU[m.toLowerCase()] || m);
+  }
   // CV en árabe: comas árabes también en el texto que va detrás de cada etiqueta
   if (idiomaCVDestino === "ar"){
     const w = document.createTreeWalker(div, NodeFilter.SHOW_TEXT); let t;
@@ -3937,8 +3961,9 @@ function pintarCV(resultado){
   const perfil = limpiarTextoIA(resultado.perfil || "");
   document.getElementById("cv-perfil").textContent = perfil;
   document.getElementById("cv-seccion-perfil").classList.toggle("hidden", !perfil);
+  const vistas = new Set();  // sin repetidas (la IA a veces repetía una)
   const habilidades = (Array.isArray(resultado.habilidades) ? resultado.habilidades : [])
-    .map(h => limpiarTextoIA(String(h))).filter(Boolean).slice(0, 8);
+    .map(h => limpiarTextoIA(String(h))).filter(h => h && !vistas.has(normalizarCV(h)) && vistas.add(normalizarCV(h))).slice(0, 8);
   document.getElementById("cv-habilidades").innerHTML = habilidades.map(h => `<li>${escaparHTML(h)}</li>`).join("");
   document.getElementById("cv-seccion-habilidades").classList.toggle("hidden", !habilidades.length);
 
