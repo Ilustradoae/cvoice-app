@@ -3156,7 +3156,7 @@ const PROMPT_SISTEMA = `Eres un redactor experto en currículums vitae con 20 a�
 const NOTAS_EUSKERA = `
 PAUTAS PARA EL CV EN EUSKERA (obligatorias):
 - Escribe en euskera batua correcto y natural, con vocabulario profesional de recursos humanos. Ni una palabra en español o inglés.
-- Traduce SIEMPRE los puestos: "Sukaldaria" (no "Cocinero"), "Zerbitzaria" (no "Camarero"), "Saltzailea", "Kutxazaina", "Garbitzailea", "Biltegizaina".
+- Traduce SIEMPRE los puestos al euskera, con el oficio que dijo la persona (estos son solo ejemplos de vocabulario, nunca su puesto): "Sukaldaria" (no "Cocinero"), "Zerbitzaria" (no "Camarero"), "Saltzailea", "Kutxazaina", "Garbitzailea", "Biltegizaina", "Igeltseroa".
 - Nombres de empresas, centros y ciudades en su forma base, sin declinar: "Eroski", "Zara", "Bilbo" (nunca "Eroskin", "Zaran"). Las palabras genéricas que los acompañan se traducen y van detrás: "Arzak jatetxea" (no "Restaurante Arzak"), "Txoko taberna" (no "Bar Txoko").
 - Trabajo actual: fechas como "2021 - gaur egun" (nunca "present" ni "actualidad").
 - Títulos oficiales: DBH = "Derrigorrezko Bigarren Hezkuntza (DBH)"; "Batxilergoa"; "Erdi-mailako heziketa-zikloa"; "Goi-mailako heziketa-zikloa"; "Gradua". Con especialidad: "Sukaldaritzako erdi-mailako heziketa-zikloa", "Merkataritza-jardueretako erdi-mailako heziketa-zikloa", "Merkataritzako goi-mailako heziketa-zikloa" (nunca "Graduo Ertaina" ni "komertzial"). Si la persona lo está estudiando, inclúyelo igualmente y pon "ikasten" en lugar del año.
@@ -3688,7 +3688,9 @@ function generarCV(){
   document.getElementById("pantalla-carga").classList.remove("hidden");
   window.scrollTo({ top: 0 });
 
-  llamarIA(PROMPT_SISTEMA, construirPromptUsuario(datos), 0.4)
+  // Temperatura 0,2: con 0,4 el mismo dictado salía unas veces bien y otras con puestos sin
+  // traducir o cifras cambiadas (pruebas del 28-11-2026 en castellano, francés, inglés y euskera)
+  llamarIA(PROMPT_SISTEMA, construirPromptUsuario(datos), 0.2)
     .then(resultado => revisarIdioma(resultado, datos))
     .then(resultado => {
       correccionesSesion.forEach(x => aplicarCambiosAMano(resultado, x.antes, x.ahora));
