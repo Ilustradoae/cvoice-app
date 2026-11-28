@@ -573,8 +573,6 @@
   .ayuda-editar{ font-size: .8125rem; line-height: 1.15rem; font-weight: 400; color: #9ca3af; text-align: center;
     margin: 0; padding: .45rem .9rem; background: var(--musgo-claro); border: 2px solid var(--linea); border-bottom: 0;
     border-radius: 1rem 1rem 0 0; }
-  /* Paso 2: recordatorio de que se pueden contar más trabajos */
-  .aviso-otro-trabajo{ background: var(--ambar-suave); color: var(--tinta); border-radius: 1rem; padding: .7rem 1rem; margin: -0.5rem 0 1.25rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.4; text-align: start; }
   /* El mismo lápiz ✎ que marca los textos editables del CV */
   .lapiz-edicion{ color: var(--cv-acento); opacity: .85; }
   /* El cuadro de texto queda pegado debajo de su "pestaña" de ayuda */
@@ -826,8 +824,6 @@
       </div>
       <p class="ayuda-editar"><span class="lapiz-edicion" aria-hidden="true">✎</span> <span data-i18n="puedes_corregir">Aquí verás lo que vas diciendo. Tócalo para corregirlo.</span></p>
       <textarea data-texto-paso="2" rows="4" class="w-full rounded-2xl border-2 p-4 text-lg mb-5" style="border-color:var(--linea); background:var(--musgo-claro)"></textarea>
-      <!-- Aparece en cuanto hay texto (pare o no el micro): mucha gente cuenta un trabajo y pasa al siguiente paso -->
-      <p id="aviso-otro-trabajo" class="aviso-otro-trabajo hidden" role="status"><span aria-hidden="true">💡</span> <span data-i18n="p2_aviso_otro">¿Has tenido más trabajos? Cuéntalos también, uno detrás de otro.</span></p>
       <div class="flex flex-row gap-2 justify-center">
         <button class="flex-1 px-4 py-3 rounded-full text-sm font-bold border-2 transition hover:bg-gray-50" style="border-color:var(--musgo); color:var(--musgo)" data-anterior="1" data-i18n="boton_anterior">← Atrás</button>
         <button class="flex-1 px-4 py-3 rounded-full text-sm font-bold text-white shadow-md transition hover:opacity-90" style="background:var(--musgo)" data-siguiente="3" data-i18n="boton_siguiente">Siguiente →</button>
@@ -1523,7 +1519,6 @@ const TEXTOS = {
     bv_listo_d: "Hablarás en {hablar} y tu currículum estará en {cv}.",
     boton_empezar: "Empezar",
     p2_instruccion: "Cuéntanos todos los trabajos que quieras incluir, uno detrás de otro. De cada uno, responde:",
-    p2_aviso_otro: "¿Has tenido más trabajos? Cuéntalos también, uno detrás de otro.",
     p3_instruccion: "Cuéntanos todos tus estudios y cursos, uno detrás de otro. De cada uno, responde:",
   },
   eu: {
@@ -1583,7 +1578,6 @@ const TEXTOS = {
     bv_listo_d: "Hitz egiteko hizkuntza: {hablar} · Zure curriculuma: {cv}",
     boton_empezar: "Hasi",
     p2_instruccion: "Kontatu sartu nahi dituzun lan guztiak, bata bestearen atzetik. Bakoitzari buruz, erantzun:",
-    p2_aviso_otro: "Lan gehiago izan dituzu? Kontatu horiek ere, bata bestearen atzetik.",
     p3_instruccion: "Kontatu zure ikasketa eta ikastaro guztiak, bata bestearen atzetik. Bakoitzari buruz, erantzun:",
   },
   en: {
@@ -1643,7 +1637,6 @@ const TEXTOS = {
     bv_listo_d: "You'll speak in {hablar} and your CV will be in {cv}.",
     boton_empezar: "Start",
     p2_instruccion: "Tell us about every job you want to include, one after another. For each one, answer:",
-    p2_aviso_otro: "Have you had other jobs? Tell us about them too, one after another.",
     p3_instruccion: "Tell us about all your studies and courses, one after another. For each one, answer:",
   },
   fr: {
@@ -1703,7 +1696,6 @@ const TEXTOS = {
     bv_listo_d: "Vous parlerez en {hablar} et votre CV sera en {cv}.",
     boton_empezar: "Commencer",
     p2_instruccion: "Parlez-nous de tous les emplois que vous voulez inclure, l'un après l'autre. Pour chacun, répondez :",
-    p2_aviso_otro: "Vous avez eu d'autres emplois ? Parlez-en aussi, l'un après l'autre.",
     p3_instruccion: "Parlez-nous de toutes vos études et formations, l'une après l'autre. Pour chacune, répondez :",
   },
   de: {
@@ -1763,7 +1755,6 @@ const TEXTOS = {
     bv_listo_d: "Sie sprechen: {hablar} · Ihr Lebenslauf: {cv}",
     boton_empezar: "Los geht's",
     p2_instruccion: "Erzählen Sie nacheinander von allen Jobs, die Sie aufnehmen möchten. Beantworten Sie jeweils:",
-    p2_aviso_otro: "Hatten Sie noch andere Jobs? Erzählen Sie auch davon, einen nach dem anderen.",
     p3_instruccion: "Erzählen Sie nacheinander von all Ihren Ausbildungen und Kursen. Beantworten Sie jeweils:",
   },
   it: {
@@ -1823,7 +1814,6 @@ const TEXTOS = {
     bv_listo_d: "Parlerai in {hablar} e il tuo curriculum sarà in {cv}.",
     boton_empezar: "Inizia",
     p2_instruccion: "Raccontaci tutti i lavori che vuoi includere, uno dopo l'altro. Per ognuno, rispondi:",
-    p2_aviso_otro: "Hai avuto altri lavori? Raccontaci anche quelli, uno dopo l'altro.",
     p3_instruccion: "Raccontaci tutti i tuoi studi e corsi, uno dopo l'altro. Per ognuno, rispondi:",
   },
   pt: {
@@ -1883,7 +1873,6 @@ const TEXTOS = {
     bv_listo_d: "Vai falar em {hablar} e o seu currículo ficará em {cv}.",
     boton_empezar: "Começar",
     p2_instruccion: "Conte-nos todos os trabalhos que quer incluir, um a seguir ao outro. De cada um, responda:",
-    p2_aviso_otro: "Teve outros trabalhos? Conte-nos também, um a seguir ao outro.",
     p3_instruccion: "Conte-nos todos os seus estudos e cursos, um a seguir ao outro. De cada um, responda:",
   },
   ar: {
@@ -1943,7 +1932,6 @@ const TEXTOS = {
     bv_listo_d: "ستتحدث: {hablar} · سيرتك الذاتية: {cv}",
     boton_empezar: "ابدأ",
     p2_instruccion: "أخبرنا بكل الوظائف التي تريد إضافتها، واحدة تلو الأخرى. ولكل وظيفة أجب:",
-    p2_aviso_otro: "هل عملت في وظائف أخرى؟ أخبرنا عنها أيضًا، واحدة تلو الأخرى.",
     p3_instruccion: "أخبرنا بكل دراساتك ودوراتك، واحدة تلو الأخرى. ولكل منها أجب:",
   },
   zh: {
@@ -2003,7 +1991,6 @@ const TEXTOS = {
     bv_listo_d: "说话：{hablar} · 简历：{cv}",
     boton_empezar: "开始",
     p2_instruccion: "请依次说出你想写进简历的所有工作。每份工作请回答：",
-    p2_aviso_otro: "还有其他工作经历吗？也请一个接一个地说出来。",
     p3_instruccion: "请依次说出你所有的学历和课程。每一项请回答：",
   },
   ja: {
@@ -2063,7 +2050,6 @@ const TEXTOS = {
     bv_listo_d: "話す言語：{hablar} · 履歴書：{cv}",
     boton_empezar: "はじめる",
     p2_instruccion: "履歴書に載せたい職歴をすべて、ひとつずつ話してください。それぞれについて答えてください：",
-    p2_aviso_otro: "ほかにも職歴はありますか？それもひとつずつ話してください。",
     p3_instruccion: "学歴や受講した講座をすべて、ひとつずつ話してください。それぞれについて答えてください：",
   },
   ro: {
@@ -2123,7 +2109,6 @@ const TEXTOS = {
     bv_listo_d: "Vei vorbi în {hablar}, iar CV-ul tău va fi în {cv}.",
     boton_empezar: "Începe",
     p2_instruccion: "Povestește-ne toate locurile de muncă pe care vrei să le incluzi, unul după altul. Pentru fiecare, răspunde:",
-    p2_aviso_otro: "Ai mai avut și alte locuri de muncă? Povestește-ne și despre ele, unul după altul.",
     p3_instruccion: "Povestește-ne toate studiile și cursurile tale, unul după altul. Pentru fiecare, răspunde:",
   },
   pl: {
@@ -2183,7 +2168,6 @@ const TEXTOS = {
     bv_listo_d: "Mówisz: {hablar} · Twoje CV: {cv}",
     boton_empezar: "Zacznij",
     p2_instruccion: "Opowiedz o wszystkich pracach, które chcesz uwzględnić, jedna po drugiej. O każdej odpowiedz:",
-    p2_aviso_otro: "Masz za sobą inne prace? Opowiedz też o nich, jedna po drugiej.",
     p3_instruccion: "Opowiedz o całej swojej nauce i kursach, jeden po drugim. O każdym odpowiedz:",
   },
   uk: {
@@ -2243,7 +2227,6 @@ const TEXTOS = {
     bv_listo_d: "Ви говорите: {hablar} · Ваше резюме: {cv}",
     boton_empezar: "Почати",
     p2_instruccion: "Розкажіть про всі місця роботи, які хочете додати, одне за одним. Про кожне дайте відповідь:",
-    p2_aviso_otro: "Були й інші місця роботи? Розкажіть і про них, одне за одним.",
     p3_instruccion: "Розкажіть про все своє навчання та курси, одне за одним. Про кожне дайте відповідь:",
   },
   ru: {
@@ -2303,7 +2286,6 @@ const TEXTOS = {
     bv_listo_d: "Вы говорите: {hablar} · Ваше резюме: {cv}",
     boton_empezar: "Начать",
     p2_instruccion: "Расскажите обо всех местах работы, которые хотите указать, одно за другим. О каждом ответьте:",
-    p2_aviso_otro: "Были и другие места работы? Расскажите и о них, одно за другим.",
     p3_instruccion: "Расскажите обо всей своей учёбе и курсах, одно за другим. О каждом ответьте:",
   },
 };
@@ -2874,7 +2856,6 @@ function iniciarEscucha(boton){
       const final = unirFragmentos(nuevos);
       if (final && !acumulado.endsWith(final + sep)) acumulado += final + sep;
       caja.value = numerosEnCifras((acumulado + unirFragmentos(parciales)).trim());
-      actualizarAvisoOtroTrabajo();
     };
 
     rec.onerror = (ev) => {
@@ -2912,14 +2893,6 @@ function iniciarEscucha(boton){
   micEscuchandoEl = boton;
 }
 
-// Paso 2: el recordatorio de "¿Has tenido más trabajos?" sale en cuanto hay algo contado
-function actualizarAvisoOtroTrabajo(){
-  const caja = document.querySelector('[data-texto-paso="2"]');
-  const aviso = document.getElementById("aviso-otro-trabajo");
-  if (caja && aviso) aviso.classList.toggle("hidden", caja.value.trim().length < 15);
-}
-document.querySelector('[data-texto-paso="2"]').addEventListener("input", actualizarAvisoOtroTrabajo);
-
 function detenerEscucha(){
   const rec = reconocimiento;
   // Se libera el estado YA: el onend de 'rec' verá que ya no es la sesión activa y no reiniciará
@@ -2944,7 +2917,6 @@ function irAPaso(numero){
   document.querySelector(`.paso[data-paso="${numero}"]`).classList.add("activo");
   pasoActual = numero;
   actualizarContador();
-  actualizarAvisoOtroTrabajo();  // al volver a grabar, el paso 2 ya puede tener texto
   ajustarBotonesConIcono();
   // Cada paso se ve desde arriba (barra de progreso y título)
   window.scrollTo({ top: 0 });
