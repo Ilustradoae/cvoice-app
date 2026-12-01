@@ -3785,6 +3785,13 @@ function generarCV(){
     .then(resultado => revisarIdioma(resultado, datos))
     .then(resultado => {
       limpiarAlfabetoAjeno(resultado);
+      // Si un trabajo se queda sin empresa (la IA la escribió en otro alfabeto y se ha quitado),
+      // se recupera la que tenía ese mismo trabajo en el CV anterior
+      if (cvSegunIA) (resultado.experiencia || []).forEach(e => {
+        if (e.empresa) return;
+        const previo = cvSegunIA.experiencia.find(p => p.empresa && (igualCV(p.puesto, e.puesto) || (p.fechas && p.fechas.replace(/\D/g, "") === String(e.fechas || "").replace(/\D/g, ""))));
+        if (previo) e.empresa = previo.empresa;
+      });
       correccionesSesion.forEach(x => aplicarCambiosAMano(resultado, x.antes, x.ahora, regrabado.cambiados));
       pintarCV(resultado);
       ultimoDictado = dictadoAhora;
