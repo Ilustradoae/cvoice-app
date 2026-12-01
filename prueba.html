@@ -3554,7 +3554,8 @@ const AR_DIEZ_A_19 = { "عشرة":10, "عشر":10, "حداش":11, "احداش":1
 const AR_DECENAS = { "عشرين":20, "عشرون":20, "ثلاثين":30, "تلاتين":30, "ثلاثون":30 };
 function anosArabesACifras(texto){
   if (!texto) return texto;
-  const p = texto.split(/(\s+)/);  // conserva los espacios
+  // La puntuación pegada ("وتمنطاش،") impedía reconocer el número: se separa y luego se vuelve a pegar
+  const p = texto.replace(/([^\s])([،,.؛؟!:])(?=\s|$)/g, "$1 $2").split(/(\s+)/);  // conserva los espacios
   const palabras = [];             // índices de p que son palabras
   p.forEach((t, i) => { if (t.trim()) palabras.push(i); });
   const sinY = w => w && w.startsWith("و") && w.length > 2 ? w.slice(1) : null;
@@ -3583,7 +3584,7 @@ function anosArabesACifras(texto){
   const cerrar = () => { salida.push(...(serie.length >= 7 ? [serie.map(CIFRA).join("")] : serie)); serie = []; };
   p.join("").trim().split(/\s+/).forEach(w => { if (CIFRA(w) !== undefined) serie.push(w); else { cerrar(); salida.push(w); } });
   cerrar();
-  return salida.join(" ");
+  return salida.join(" ").replace(/ ([،,.؛؟!:])(?=\s|$)/g, "$1");
 }
 
 // Lo mismo en euskera (sistema vigesimal): la IA convertía "hirurogei ordu" (60) en 32 y
