@@ -3515,11 +3515,13 @@ function cambiosEntre(antes, ahora){
 //  · si trae algo distinto de las dos cosas, es que lo nuevo dictado lo cambia → se respeta.
 function aplicarCambiosAMano(resultado, antes, ahora, cambiados = new Set()){
   if (!antes || !ahora || !resultado) return resultado;
-  const mantener = (obj, k, a, b) => {
-    if (igualCV(a, b)) return;                                         // no se corrigió
-    if (!obj[k] || igualCV(obj[k], a) || !cambiados.size) obj[k] = b;  // la IA no lo respetó
+  // Para comparar no cuentan espacios ni signos ("613456789" = "613 456 789")
+  const mismo = (x, y) => igualCV(x, y) || (normalizarCV(x).replace(/[^\p{L}\p{N}]/gu, "") === normalizarCV(y).replace(/[^\p{L}\p{N}]/gu, ""));
+  const mantener = (obj, k, a, b, paso) => {
+    if (mismo(a, b)) return;                                                         // no se corrigió
+    if (!cambiados.has(paso) || !obj[k] || mismo(obj[k], a)) obj[k] = b;             // ese paso no se regrabó, o la IA no lo respetó
   };
-  ["nombre", "telefono", "email", "ubicacion"].forEach(k => mantener(resultado, k, antes[k], ahora[k]));
+  ["nombre", "telefono", "email", "ubicacion"].forEach(k => mantener(resultado, k, antes[k], ahora[k], "datosPersonales"));
   // Perfil y habilidades se redactan con todo lo dictado: lo corregido se impone si no se ha
   // vuelto a grabar nada; si hay algo nuevo, la IA ya los rehace contándolo (con la corrección como guía)
   if (!cambiados.size){
@@ -3534,7 +3536,7 @@ function aplicarCambiosAMano(resultado, antes, ahora, cambiados = new Set()){
     const r = exp.find(x => [a.puesto, b.puesto].some(p => p && igualCV(x.puesto, p)))
            || exp.find(x => [a.empresa, b.empresa].some(e => e && igualCV(x.empresa, e)));
     if (!r) return;
-    ["puesto", "empresa", "fechas"].forEach(k => mantener(r, k, a[k], b[k]));
+    ["puesto", "empresa", "fechas"].forEach(k => mantener(r, k, a[k], b[k], "experiencia"));
     if (igualCV(a.funciones, b.funciones)) return;
     if (!cambiados.has("experiencia")){ r.funciones = b.funciones.slice(0, 4); return; }
     // Se ha vuelto a grabar la experiencia: las tareas nuevas se suman, pero cada tarea que la
@@ -3552,10 +3554,10 @@ function aplicarCambiosAMano(resultado, antes, ahora, cambiados = new Set()){
     if (!b) return;
     const r = est.find(x => [a.titulo, b.titulo].some(t => t && igualCV(x.titulo, t)));
     if (!r) return;
-    mantener(r, "titulo", a.titulo, b.titulo);
+    mantener(r, "titulo", a.titulo, b.titulo, "estudios");
     // En la hoja centro y año van juntos («IES X · 2015»)
     const centroR = [r.centro, r.año || r.anio].filter(Boolean).join(" · ");
-    if (!igualCV(a.centro, b.centro) && (!cambiados.size || !centroR || igualCV(centroR, a.centro))){ r.centro = b.centro; r.año = ""; r.anio = ""; }
+    if (!mismo(a.centro, b.centro) && (!cambiados.has("estudios") || !centroR || mismo(centroR, a.centro))){ r.centro = b.centro; r.año = ""; r.anio = ""; }
   });
   return resultado;
 }
