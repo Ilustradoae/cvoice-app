@@ -3139,7 +3139,7 @@ const PROMPT_SISTEMA = `Eres un redactor experto en currículums vitae con 20 a�
 
 2. FORMATO DE DATOS: Convierte números hablados a cifras copiando cada dígito exactamente, uno por uno, sin añadir ni quitar ninguno (seis cero cero uno uno uno dos dos dos → 600 111 222). Convierte emails hablados (arroba hotmail punto com → @hotmail.com). Nombres en MAYÚSCULAS.
 
-3. TONO PROFESIONAL: Reescribe las funciones laborales en infinitivo, con verbos concretos del oficio que describan tareas reales ("Atender", "Preparar", "Cargar y descargar", "Limpiar", "Reponer", "Cobrar", "Montar", "Conducir"). "Coordinar", "Supervisar", "Liderar", "Optimizar" o "Gestionar equipos/rutas" solo si la persona dijo que tenía esa responsabilidad: nunca atribuyas un nivel superior al del puesto. Nunca uses lenguaje coloquial en el CV. Adapta el vocabulario al sector que se deduce del trabajo (construcción, hostelería, logística, salud, ventas, etc.).
+3. TONO PROFESIONAL: Redacta las funciones como lo haría un técnico de selección en un CV: cada una empieza por un verbo en INFINITIVO (nunca en pasado como "Recogía" o "Ayudaba", ni en gerundio), usa el vocabulario técnico del oficio y describe la tarea real con precisión y sin relleno ("con cuidado", "para entregarlo"). Ejemplos de nivel: "Preparar mortero y suministrar material al oficial de albañilería", "Recolectar tomate en invernadero según criterios de madurez y calidad", "Atender al cliente en barra y sala y gestionar el cobro en TPV". Verbos concretos del oficio ("Atender", "Preparar", "Cargar y descargar", "Limpiar", "Reponer", "Cobrar", "Montar", "Conducir"). "Coordinar", "Supervisar", "Liderar", "Optimizar" o "Gestionar equipos/rutas" solo si la persona dijo que tenía esa responsabilidad: nunca atribuyas un nivel superior al del puesto. Nunca uses lenguaje coloquial en el CV. Adapta el vocabulario al sector que se deduce del trabajo (construcción, hostelería, logística, salud, ventas, etc.).
 
 4. EXPERIENCIA LABORAL: Ordena cronológico inverso (lo más reciente primero). Para cada puesto incluye: título del puesto (profesional y específico), empresa/ciudad, fechas (solo las que diga la persona; si no las dice, deja el campo vacío: nunca inventes fechas ni escribas marcadores como "20XX"), y 3-4 viñetas con funciones concretas usando verbos de acción. Cada viñeta es una frase breve de 6 a 14 palabras con un poco de contexto (no solo 2-3 palabras): "Cargar y descargar camiones con carretilla elevadora en el almacén", no "Cargar camiones". Si dos trabajos son del mismo oficio o parecidos, redacta sus funciones con palabras distintas (mismo significado) y con lo propio de cada uno: nunca copies las mismas frases en dos puestos.
 
@@ -3278,6 +3278,7 @@ const PROMPT_REVISION = `Eres un traductor profesional especializado en currícu
 - La disponibilidad nunca es solo "Sí": escribe lo que se dijo (ej. "Total", "Mañanas"). Quita del perfil lo que no se dijo ("incorporación inmediata", "coordinar equipos"…) y cambia cada habilidad que suponga una máquina, permiso o programa que no se mencionó por otra que sí se deduzca de lo dicho. Nunca escribas "(sin especificar)" ni similares: si no se dijo la empresa, deja solo lo que se sepa (ej. "Hotel", la ciudad).
 - Nunca cambies la ortografía del nombre y los apellidos de la persona.
 - No acortes las funciones: cada una es una frase breve con un poco de contexto (6 a 14 palabras). Si dos puestos tienen frases iguales, cambia la redacción de uno manteniendo el significado.
+- Funciones con redacción profesional de CV: SIEMPRE empiezan por un verbo en infinitivo (cambia "Recogía tomates" por "Recolectar tomate…", "Ayudaba al albañil" por "Asistir al oficial de albañilería…"), con vocabulario técnico del oficio y sin relleno coloquial. Cada puesto con 3 o 4 funciones: si tiene menos, añade tareas típicas y sencillas de ese mismo puesto.
 - Siglas de títulos extranjeros (CAP, BEP, BFEM, WAEC, Matric, Intermediate, SENA…) nunca solas: equivalente en el idioma del CV y la sigla con el país entre paréntesis (ej. "Formación Profesional de Grado Medio en Albañilería (CAP, Francia)").
 - Estudios hechos en otro país: su equivalente con el país entre paréntesis (ej. "Bachillerato (Ucrania)"); "sin finalizar" si no lo terminó o no tiene el título (nunca "en curso" si lo dejó), y nunca de un nivel superior al que dijo.
 - Cada trabajo, en la ciudad o el país donde se dijo que se hizo (nunca en otro); empresas tal como se dijeron, sin cambiarlas por otra palabra parecida; ciudades de España con su nombre oficial.
@@ -3689,6 +3690,15 @@ const GLOSARIO_DARIJA = [
   [/^(ليمبيزاس|ليمبييزاس)$/, "Limpiezas"], [/^(إمبريسا|امبريسا)$/, "empresa"],
 ];
 function glosarioDarija(texto){
+  // Emails dictados en árabe: la IA dejaba "@arobazgmail.com"
+  texto = texto
+    .replace(/(^|\s)(?:أروباز|اروباز|أروبا|اروبا|أروبيس|آت)(?=\s|$)/g, " @ ")
+    .replace(/(^|\s)(?:بوان|نقطة|دوت)(?=\s)(?=\s*(?:كوم|com|نت|es|fr|ma|أورغ))/g, " . ")
+    .replace(/(^|\s)(?:جيميل|جي ميل|جميل)(?=\s|$)/g, " gmail ")
+    .replace(/(^|\s)(?:هوتميل|هوت ميل)(?=\s|$)/g, " hotmail ")
+    .replace(/(^|\s)(?:ياهو)(?=\s|$)/g, " yahoo ")
+    .replace(/(^|\s)(?:أوتلوك|اوتلوك)(?=\s|$)/g, " outlook ")
+    .replace(/(^|\s)كوم(?=\s|$|[،,.])/g, " com");
   return texto.split(/(\s+)/).map(w => {
     // Sin la puntuación final ni los prefijos pegados (و، ف، ب، ل، ال)
     const base = w.replace(/[،,.؛؟!:]+$/, "");
