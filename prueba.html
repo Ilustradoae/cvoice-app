@@ -3675,10 +3675,29 @@ function unirTelefonos(texto){
     });
 }
 
+// Palabras francesas y españolas del darija y el argelino que la IA confundía ("الكاريستا",
+// carretillero, salió como "barista"): se deja la palabra y se añade al lado su significado
+const GLOSARIO_DARIJA = [
+  [/^(كاريستا|كاريست|كاريسطا)$/, "carretillero"], [/^(سودور|سودير|سوداج)$/, "soldador / soldadura"],
+  [/^(نتواياج|ميناج)$/, "limpieza"], [/^(شمبرات|شامبرات|شومبرات)$/, "habitaciones"], [/^ماصون$/, "albañil"],
+  [/^بلومبيي$/, "fontanero"], [/^(إليكتريسيان|اليكتريسيان)$/, "electricista"], [/^شوفور$/, "conductor"],
+  [/^ريبونيدور$/, "reponedor"], [/^بيرمي$/, "carnet de conducir"], [/^(طوموبيل|طونوبيل)$/, "coche"],
+  [/^بلاستيك$/, "invernaderos"], [/^ريسطورا$/, "restaurante"], [/^أوطيل$/, "hotel"], [/^كوزينة$/, "cocina"],
+];
+function glosarioDarija(texto){
+  return texto.split(/(\s+)/).map(w => {
+    // Sin la puntuación final ni los prefijos pegados (و، ف، ب، ل، ال)
+    const base = w.replace(/[،,.؛؟!:]+$/, "");
+    const formas = [base, base.replace(/^ال/, ""), base.replace(/^[وفبل]/, ""), base.replace(/^[وفبل]ال/, "")];
+    const hit = GLOSARIO_DARIJA.find(([re]) => formas.some(f => re.test(f)));
+    return hit ? `${w} [${hit[1]}]` : w;
+  }).join("");
+}
+
 // Se prepara el dictado antes de mandarlo a la IA, según el idioma en que se habló
 function prepararDictado(texto){
   if (!texto) return texto;
-  const t = idiomaActual === "ar" ? anosArabesACifras(texto)
+  const t = idiomaActual === "ar" ? glosarioDarija(anosArabesACifras(texto))
           : idiomaActual === "eu" ? numerosVascosACifras(texto)
           : numerosEnCifras(texto);  // castellano (en otros idiomas no cambia nada)
   return unirTelefonos(t);
