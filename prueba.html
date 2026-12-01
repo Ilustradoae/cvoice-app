@@ -3417,7 +3417,8 @@ Reglas estrictas:
 - Si no se dijo nada en el paso 4, "otros_html" debe ser cadena vacía "".
 - Nunca inventes datos que no se mencionaron (empresas, fechas, títulos, cifras); deja el campo vacío en ese caso.
 - "perfil" y "habilidades" sí son tu redacción profesional, pero basadas solo en lo que se dijo: no añadas experiencia, títulos ni certificados que no existan.
-- El array "funciones" de cada experiencia debe tener entre 1 y 4 viñetas, nunca más de 4.`;
+- El array "funciones" de cada experiencia debe tener 3 o 4 viñetas (nunca más de 4). Si la persona contó poco de ese trabajo, completa con tareas típicas y sencillas de ese mismo puesto, sin inventar responsabilidades ni máquinas que no dijo.
+- En el perfil, el puesto con el mismo nombre que en la experiencia (si es "Peón de construcción", no "Obrero").`;
 }
 
 // ---------- 10. Generar el CV final (orquesta: carga → IA → pintado) ----------
@@ -3728,7 +3729,10 @@ function limpiarAlfabetoAjeno(resultado){
   resultado.formacion_complementaria = (resultado.formacion_complementaria || []).map(fuera).filter(Boolean);
   resultado.habilidades = (resultado.habilidades || []).map(fuera).filter(Boolean);
   // En España el puesto es "Peón", no "Obrero" (la IA lo seguía poniendo a veces)
-  if (idiomaCVDestino === "es") (resultado.experiencia || []).forEach(e => { if (typeof e.puesto === "string") e.puesto = e.puesto.replace(/^Obrero\b/i, "Peón"); });
+  if (idiomaCVDestino === "es"){
+    (resultado.experiencia || []).forEach(e => { if (typeof e.puesto === "string") e.puesto = e.puesto.replace(/^Obrero\b/i, "Peón"); });
+    if (typeof resultado.perfil === "string") resultado.perfil = resultado.perfil.replace(/\bObrero\b/g, "Peón").replace(/\bobrero\b/g, "peón");
+  }
   return resultado;
 }
 
@@ -3907,6 +3911,15 @@ function filtrarOtrosHTML(html){
     const w = document.createTreeWalker(div, NodeFilter.SHOW_TEXT); let t;
     while ((t = w.nextNode())) t.nodeValue = t.nodeValue.replace(/([؀-ۿ)])\s*,\s*(?=[؀-ۿ(])/g, "$1، ");
   }
+
+  // Disponibilidad dicha de forma coloquial ("Cualquier momento", "Lo que haga falta") → "Total"
+  if (idiomaCVDestino === "es") div.querySelectorAll("li").forEach(li => {
+    const ultimo = li.lastChild;
+    if (/disponib/i.test(li.textContent) && ultimo && ultimo.nodeType === Node.TEXT_NODE &&
+        /^\s*(en )?cualquier (momento|hora|horario|turno)|^\s*lo que haga falta|^\s*cuando sea|^\s*siempre\s*$/i.test(ultimo.nodeValue)){
+      ultimo.nodeValue = " Total";
+    }
+  });
 
   // Carnet: la IA a veces escribe la categoría delante ("B Sí"): se deja como "Sí (B)"
   div.querySelectorAll("li").forEach(li => {
