@@ -3685,6 +3685,8 @@ function limpiarAlfabetoAjeno(resultado){
   (resultado.estudios || []).forEach(e => { ["titulo", "centro"].forEach(k => { e[k] = fuera(e[k]); }); });
   resultado.formacion_complementaria = (resultado.formacion_complementaria || []).map(fuera).filter(Boolean);
   resultado.habilidades = (resultado.habilidades || []).map(fuera).filter(Boolean);
+  // En España el puesto es "Peón", no "Obrero" (la IA lo seguía poniendo a veces)
+  if (idiomaCVDestino === "es") (resultado.experiencia || []).forEach(e => { if (typeof e.puesto === "string") e.puesto = e.puesto.replace(/^Obrero\b/i, "Peón"); });
   return resultado;
 }
 
