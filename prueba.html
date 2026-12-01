@@ -3371,10 +3371,10 @@ PASO 3 — Estudios, tal como se dijo:
 PASO 4 — Otros datos (idiomas con nivel, carnet de conducir, vehículo propio, disponibilidad horaria, voluntariados), tal como se dijo:
 """${datos.otros || "(no se ha dicho nada)"}"""
 ${datos.anadido && datos.anadido.length ? `
-LO QUE LA PERSONA HA AÑADIDO AL VOLVER A GRABAR (ya está incluido arriba, aquí aparte para que no se pase por alto): la persona vio su CV y volvió a grabar para añadir o cambiar esto. Tiene que verse en el CV nuevo; si contradice algo dicho antes, vale esto:
+LO QUE LA PERSONA HA AÑADIDO AL VOLVER A GRABAR (ya está incluido arriba, aquí aparte para que no se pase por alto): la persona vio su CV y volvió a grabar para completarlo. Todo esto se SUMA a lo anterior y tiene que verse en el CV nuevo, sin quitar nada de lo que ya había. Solo si es incompatible con algo anterior (una corrección o un dato distinto sobre lo mismo: otra fecha, otro puesto…), vale lo nuevo en ese dato concreto:
 ${datos.anadido.join("\n")}
 ` : ""}${datos.cambiosAMano && datos.cambiosAMano.length ? `
-CORRECCIONES HECHAS A MANO: con estos textos ya se generó un CV, y la persona lo corrigió a mano. Mantén estos cambios exactamente así en el CV nuevo, salvo que lo que ha añadido al volver a grabar diga otra cosa sobre ese mismo dato (entonces vale lo nuevo):
+CORRECCIONES HECHAS A MANO: con estos textos ya se generó un CV, y la persona lo corrigió a mano. Mantén estos cambios exactamente así en el CV nuevo; solo si lo que ha añadido al volver a grabar es incompatible con alguno (dice otra cosa sobre ese mismo dato), vale lo nuevo en ese dato:
 ${datos.cambiosAMano.join("\n")}
 Lo que la persona borró no se vuelve a poner. Todo lo demás se redacta a partir de los textos dictados, como siempre.
 ` : ""}
@@ -3508,17 +3508,25 @@ function cambiosEntre(antes, ahora){
 // Vuelve a poner en la respuesta de la IA lo que la persona corrigió a mano. En los pasos que
 // ha vuelto a grabar ("cambiados") no se impone: lo que acaba de decir puede cambiar ese dato,
 // y la IA ya recibe la corrección con la orden de mantenerla si lo nuevo no dice otra cosa.
+// Regla: lo corregido a mano se mantiene; solo cambia si lo que la persona ha vuelto a grabar
+// dice otra cosa sobre ese mismo dato. Para cada dato corregido (antes = lo de la IA,
+// ahora = lo de la persona), en la respuesta nueva:
+//  · si la IA ha vuelto a poner lo suyo de antes (o lo ha dejado vacío) → se pone lo corregido;
+//  · si trae algo distinto de las dos cosas, es que lo nuevo dictado lo cambia → se respeta.
 function aplicarCambiosAMano(resultado, antes, ahora, cambiados = new Set()){
   if (!antes || !ahora || !resultado) return resultado;
-  const libre = k => !cambiados.has(k);
-  if (libre("datosPersonales")) ["nombre", "telefono", "email", "ubicacion"].forEach(k => {
-    if (!igualCV(antes[k], ahora[k])) resultado[k] = ahora[k];
-  });
+  const mantener = (obj, k, a, b) => {
+    if (igualCV(a, b)) return;                                         // no se corrigió
+    if (!obj[k] || igualCV(obj[k], a) || !cambiados.size) obj[k] = b;  // la IA no lo respetó
+  };
+  ["nombre", "telefono", "email", "ubicacion"].forEach(k => mantener(resultado, k, antes[k], ahora[k]));
+  // Perfil y habilidades se redactan con todo lo dictado: lo corregido se impone si no se ha
+  // vuelto a grabar nada; si hay algo nuevo, la IA ya los rehace contándolo (con la corrección como guía)
   if (!cambiados.size){
     if (!igualCV(antes.perfil, ahora.perfil)) resultado.perfil = ahora.perfil;
     if (!igualCV(antes.habilidades, ahora.habilidades)) resultado.habilidades = ahora.habilidades.slice();
   }
-  const exp = libre("experiencia") && Array.isArray(resultado.experiencia) ? resultado.experiencia : [];
+  const exp = Array.isArray(resultado.experiencia) ? resultado.experiencia : [];
   antes.experiencia.forEach((a, i) => {
     const b = ahora.experiencia[i];
     if (!b) return;
@@ -3526,18 +3534,28 @@ function aplicarCambiosAMano(resultado, antes, ahora, cambiados = new Set()){
     const r = exp.find(x => [a.puesto, b.puesto].some(p => p && igualCV(x.puesto, p)))
            || exp.find(x => [a.empresa, b.empresa].some(e => e && igualCV(x.empresa, e)));
     if (!r) return;
-    ["puesto", "empresa", "fechas"].forEach(k => { if (!igualCV(a[k], b[k])) r[k] = b[k]; });
-    if (!igualCV(a.funciones, b.funciones)) r.funciones = b.funciones.slice(0, 4);
+    ["puesto", "empresa", "fechas"].forEach(k => mantener(r, k, a[k], b[k]));
+    if (igualCV(a.funciones, b.funciones)) return;
+    if (!cambiados.has("experiencia")){ r.funciones = b.funciones.slice(0, 4); return; }
+    // Se ha vuelto a grabar la experiencia: las tareas nuevas se suman, pero cada tarea que la
+    // persona escribió a mano tiene que seguir ahí (en su sitio)
+    const nuevas = Array.isArray(r.funciones) ? r.funciones.slice() : [];
+    b.funciones.forEach((f, j) => {
+      if (a.funciones.some(x => igualCV(x, f)) || nuevas.some(x => igualCV(x, f))) return;
+      if (j < nuevas.length) nuevas[j] = f; else nuevas.push(f);
+    });
+    r.funciones = nuevas.slice(0, 4);
   });
-  const est = libre("estudios") && Array.isArray(resultado.estudios) ? resultado.estudios : [];
+  const est = Array.isArray(resultado.estudios) ? resultado.estudios : [];
   antes.estudios.forEach((a, i) => {
     const b = ahora.estudios[i];
     if (!b) return;
     const r = est.find(x => [a.titulo, b.titulo].some(t => t && igualCV(x.titulo, t)));
     if (!r) return;
-    if (!igualCV(a.titulo, b.titulo)) r.titulo = b.titulo;
-    // En la hoja centro y año van juntos («IES X · 2015»): se pone la línea tal cual
-    if (!igualCV(a.centro, b.centro)){ r.centro = b.centro; r.año = ""; r.anio = ""; }
+    mantener(r, "titulo", a.titulo, b.titulo);
+    // En la hoja centro y año van juntos («IES X · 2015»)
+    const centroR = [r.centro, r.año || r.anio].filter(Boolean).join(" · ");
+    if (!igualCV(a.centro, b.centro) && (!cambiados.size || !centroR || igualCV(centroR, a.centro))){ r.centro = b.centro; r.año = ""; r.anio = ""; }
   });
   return resultado;
 }
