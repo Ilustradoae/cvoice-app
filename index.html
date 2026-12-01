@@ -3141,7 +3141,7 @@ const PROMPT_SISTEMA = `Eres un redactor experto en currículums vitae con 20 a�
 
 3. TONO PROFESIONAL: Reescribe las funciones laborales en infinitivo, con verbos concretos del oficio que describan tareas reales ("Atender", "Preparar", "Cargar y descargar", "Limpiar", "Reponer", "Cobrar", "Montar", "Conducir"). "Coordinar", "Supervisar", "Liderar", "Optimizar" o "Gestionar equipos/rutas" solo si la persona dijo que tenía esa responsabilidad: nunca atribuyas un nivel superior al del puesto. Nunca uses lenguaje coloquial en el CV. Adapta el vocabulario al sector que se deduce del trabajo (construcción, hostelería, logística, salud, ventas, etc.).
 
-4. EXPERIENCIA LABORAL: Ordena cronológico inverso (lo más reciente primero). Para cada puesto incluye: título del puesto (profesional y específico), empresa/ciudad, fechas (solo las que diga la persona; si no las dice, deja el campo vacío: nunca inventes fechas ni escribas marcadores como "20XX"), y 3-4 viñetas con funciones concretas usando verbos de acción.
+4. EXPERIENCIA LABORAL: Ordena cronológico inverso (lo más reciente primero). Para cada puesto incluye: título del puesto (profesional y específico), empresa/ciudad, fechas (solo las que diga la persona; si no las dice, deja el campo vacío: nunca inventes fechas ni escribas marcadores como "20XX"), y 3-4 viñetas con funciones concretas usando verbos de acción. Cada viñeta es una frase breve de 6 a 14 palabras con un poco de contexto (no solo 2-3 palabras): "Cargar y descargar camiones con carretilla elevadora en el almacén", no "Cargar camiones". Si dos trabajos son del mismo oficio o parecidos, redacta sus funciones con palabras distintas (mismo significado) y con lo propio de cada uno: nunca copies las mismas frases en dos puestos.
 
 5. ESTUDIOS: Separa título oficial, centro educativo, año. Agrupa cursos cortos como "Formación complementaria". Ordena los estudios y los cursos también de lo más reciente a lo más antiguo.
 
@@ -3209,6 +3209,7 @@ const CONVENCIONES_CV = {
 // de darija mal entendidas y títulos extranjeros confundidos con la ESO
 const NOTAS_HABLA = {
   ar: `La persona puede hablar en darija (árabe marroquí) o argelino. Números: واحد 1, جوج/زوج 2, تلاتة 3, ربعة 4, خمسة 5, ستة 6, سبعة 7, تمنية 8, تسعود 9, عشرة 10, حضاش 11, طناش 12, تلطاش 13, ربعطاش 14, خمسطاش 15, سطاش 16, سبعطاش 17, تمنطاش 18, تسعطاش 19, عشرين 20; "ألفين وتمنطاش" = 2018, "ألفين وعشرين" = 2020, "ألفين وواحد وعشرين" = 2021, "ألفين وجوج وعشرين" = 2022; "من … حتى …" = de … a …. Palabras: دابا = ahora, خدمت = trabajé, البني = la construcción, الضص/الضيص = mortero/cemento, الياجور = ladrillos, الفاكية = la fruta, الفلاحة = la agricultura, قريت = estudié, ما خديتهاش = no la obtuve, البيرمي = el carnet de conducir, الطوموبيل = el coche, السبانيول = el español, كنهضر = hablo. "الباكالوريا" = Bachillerato marroquí. Emails: أروباز / أروبا / أروبيس = @, بوان / نقطة = punto, تيري = guion, جيميل = gmail, هوتميل = hotmail, ياهو = yahoo, كوم = com. La "ف" o "ب" pegada delante es "en" (فبلباو = en Bilbao). Ciudades: بلباو / بيلباو = Bilbao, باراكالدو = Barakaldo, غيتشو / خيتشو = Getxo (nunca Gijón), سانتورسي = Santurtzi, بورتوغاليتي = Portugalete, سيستاو = Sestao, باساوري = Basauri, دونوستي / سان سيباستيان = Donostia-San Sebastián, فيتوريا = Vitoria-Gasteiz, لمرية / ألمرية = Almería, مورسية = Murcia, طنجة = Tánger, وهران = Orán, الدار البيضاء / كازا = Casablanca. "البلاستيك" en el campo = los invernaderos.
+Corregirse al hablar: "لا" / "ماشي" / "لا ماشي" / "ولا ماشي" / "سمح ليا" + lo nuevo = la persona corrige lo anterior y vale lo nuevo (ej. "من 2018 … ولا ماشي من 2018، كان من 2016" → el trabajo empezó en 2016).
 Argelino: تاع = de, ضرك / دركا = ahora, مليح = bien, نيمرو = número, لاداريس = la dirección o el email.
 Palabras francesas y españolas muy usadas en darija y argelino (tradúcelas por su oficio, nunca por otro): النتواياج / الميناج = limpieza; الشمبرات / الشامبرات = habitaciones (limpiar habitaciones de un hotel = Camarera/o de pisos); الأوطيل = hotel; الريسطورا = restaurante; الكوزينة = cocina; الماعن = platos (fregar platos); سودور / سودير = soldador, السودور / السوداج = soldadura; ماصون = albañil; بلومبيي = fontanero; إليكتريسيان = electricista; شوفور = conductor; ريبونيدور = reponedor; لاكيس = la caja; كاريستا / الكلارك = carretillero; البيرمي = carnet de conducir; الطوموبيل / الطونوبيل = coche.
 Estudios: "إعدادي" = secundaria (colegio, equivale a la ESO); "التالتة إعدادي" = 3.º de secundaria; "الثانوي" / "الليسي" = bachillerato; "الباك" / "الباكالوريا" = bachillerato (examen final): "ما جبتش الباك" / "ما خديتهاش" = Bachillerato sin finalizar. "التكوين المهني" = Formación Profesional.
@@ -3230,6 +3231,7 @@ Quien habla en árabe tiene el árabe como lengua materna: "Árabe: nativo" siem
 // títulos españoles o "en curso" cuando se dejaron, y puestos mal traducidos
 const REGLAS_CALIDAD = `
 REGLAS DE CALIDAD (obligatorias):
+- Si la persona se corrige al hablar ("no, era…", "me equivoqué", "mejor pon…", "لا، كنت…", "non, c'était…", "sorry, I meant…"), vale lo último que dijo.
 - Nombre y apellidos de la persona con la misma ortografía con la que se dictaron (nunca "Ospina" → "Ospiña").
 - Ningún dato inventado: ni nombres de centros o empresas ("Centro de Formación Profesional", "Escuela X"), ni años, ni fechas como "verano 2025", ni categorías del carnet. Si no se dijo, se deja vacío o solo con lo que se sepa. Los ejemplos de estas instrucciones nunca son datos de la persona: no copies de ellos ningún nombre, email ni teléfono.
 - Nada coloquial en el CV: "lo que haga falta", "cuando sea" → "Total"; "tout de suite" / "right away" → "Inmediata"; "a temps plein" / "full time" → "Jornada completa".
@@ -3275,6 +3277,7 @@ const PROMPT_REVISION = `Eres un traductor profesional especializado en currícu
 - Si el perfil da un número de años de experiencia que no cuadra con las fechas, corrígelo o quítalo. Un trabajo que sigue en curso nunca termina en el año actual: usa la palabra de "actualidad" del idioma del CV.
 - La disponibilidad nunca es solo "Sí": escribe lo que se dijo (ej. "Total", "Mañanas"). Quita del perfil lo que no se dijo ("incorporación inmediata", "coordinar equipos"…) y cambia cada habilidad que suponga una máquina, permiso o programa que no se mencionó por otra que sí se deduzca de lo dicho. Nunca escribas "(sin especificar)" ni similares: si no se dijo la empresa, deja solo lo que se sepa (ej. "Hotel", la ciudad).
 - Nunca cambies la ortografía del nombre y los apellidos de la persona.
+- No acortes las funciones: cada una es una frase breve con un poco de contexto (6 a 14 palabras). Si dos puestos tienen frases iguales, cambia la redacción de uno manteniendo el significado.
 - Siglas de títulos extranjeros (CAP, BEP, BFEM, WAEC, Matric, Intermediate, SENA…) nunca solas: equivalente en el idioma del CV y la sigla con el país entre paréntesis (ej. "Formación Profesional de Grado Medio en Albañilería (CAP, Francia)").
 - Estudios hechos en otro país: su equivalente con el país entre paréntesis (ej. "Bachillerato (Ucrania)"); "sin finalizar" si no lo terminó o no tiene el título (nunca "en curso" si lo dejó), y nunca de un nivel superior al que dijo.
 - Cada trabajo, en la ciudad o el país donde se dijo que se hizo (nunca en otro); empresas tal como se dijeron, sin cambiarlas por otra palabra parecida; ciudades de España con su nombre oficial.
@@ -3367,10 +3370,13 @@ PASO 3 — Estudios, tal como se dijo:
 
 PASO 4 — Otros datos (idiomas con nivel, carnet de conducir, vehículo propio, disponibilidad horaria, voluntariados), tal como se dijo:
 """${datos.otros || "(no se ha dicho nada)"}"""
-${datos.cambiosAMano && datos.cambiosAMano.length ? `
-CORRECCIONES HECHAS A MANO (PRIORIDAD MÁXIMA): con estos textos ya se generó un CV, y la persona lo corrigió a mano. Estos son sus cambios, y deben aparecer EXACTAMENTE así en el CV nuevo, aunque lo dictado diga otra cosa:
+${datos.anadido && datos.anadido.length ? `
+LO QUE LA PERSONA HA AÑADIDO AL VOLVER A GRABAR (ya está incluido arriba, aquí aparte para que no se pase por alto): la persona vio su CV y volvió a grabar para completarlo. Todo esto se SUMA a lo anterior y tiene que verse en el CV nuevo, sin quitar nada de lo que ya había. Solo si es incompatible con algo anterior (una corrección o un dato distinto sobre lo mismo: otra fecha, otro puesto…), vale lo nuevo en ese dato concreto:
+${datos.anadido.join("\n")}
+` : ""}${datos.cambiosAMano && datos.cambiosAMano.length ? `
+CORRECCIONES HECHAS A MANO: con estos textos ya se generó un CV, y la persona lo corrigió a mano. Mantén estos cambios exactamente así en el CV nuevo; solo si lo que ha añadido al volver a grabar es incompatible con alguno (dice otra cosa sobre ese mismo dato), vale lo nuevo en ese dato:
 ${datos.cambiosAMano.join("\n")}
-Lo que la persona borró no se vuelve a poner. Todo lo demás se redacta a partir de los textos dictados, como siempre (incluida la información nueva que haya añadido al volver a grabar).
+Lo que la persona borró no se vuelve a poner. Todo lo demás se redacta a partir de los textos dictados, como siempre.
 ` : ""}
 Devuelve EXCLUSIVAMENTE un objeto JSON válido, sin texto antes ni después, sin bloque de código markdown, con esta forma EXACTA:
 {
@@ -3383,7 +3389,7 @@ Devuelve EXCLUSIVAMENTE un objeto JSON válido, sin texto antes ni después, sin
       "puesto": "nombre del puesto, ej. Camarera",
       "empresa": "nombre de la empresa y/o ciudad, ej. Bar Pepe, Madrid",
       "fechas": "rango de fechas o duración, ej. 2019–2022, o cadena vacía si no se mencionó",
-      "funciones": ["viñeta 1 con verbo de acción", "viñeta 2", "viñeta 3 (máximo 4 en total)"]
+      "funciones": ["viñeta 1: verbo + qué + un poco de contexto (dónde, con qué o para qué), de 6 a 14 palabras, ej. 'Atender a los clientes en barra y sala y tomar nota de los pedidos'", "viñeta 2", "viñeta 3 (máximo 4 en total)"]
     }
   ],
   "estudios": [
@@ -3499,13 +3505,29 @@ function cambiosEntre(antes, ahora){
   return c;
 }
 
-// Vuelve a poner en la respuesta de la IA lo que la persona corrigió a mano
-function aplicarCambiosAMano(resultado, antes, ahora){
+// Vuelve a poner en la respuesta de la IA lo que la persona corrigió a mano. En los pasos que
+// ha vuelto a grabar ("cambiados") no se impone: lo que acaba de decir puede cambiar ese dato,
+// y la IA ya recibe la corrección con la orden de mantenerla si lo nuevo no dice otra cosa.
+// Regla: lo corregido a mano se mantiene; solo cambia si lo que la persona ha vuelto a grabar
+// dice otra cosa sobre ese mismo dato. Para cada dato corregido (antes = lo de la IA,
+// ahora = lo de la persona), en la respuesta nueva:
+//  · si la IA ha vuelto a poner lo suyo de antes (o lo ha dejado vacío) → se pone lo corregido;
+//  · si trae algo distinto de las dos cosas, es que lo nuevo dictado lo cambia → se respeta.
+function aplicarCambiosAMano(resultado, antes, ahora, cambiados = new Set()){
   if (!antes || !ahora || !resultado) return resultado;
-  ["nombre", "telefono", "email", "ubicacion", "perfil"].forEach(k => {
-    if (!igualCV(antes[k], ahora[k])) resultado[k] = ahora[k];
-  });
-  if (!igualCV(antes.habilidades, ahora.habilidades)) resultado.habilidades = ahora.habilidades.slice();
+  // Para comparar no cuentan espacios ni signos ("613456789" = "613 456 789")
+  const mismo = (x, y) => igualCV(x, y) || (normalizarCV(x).replace(/[^\p{L}\p{N}]/gu, "") === normalizarCV(y).replace(/[^\p{L}\p{N}]/gu, ""));
+  const mantener = (obj, k, a, b, paso) => {
+    if (mismo(a, b)) return;                                                         // no se corrigió
+    if (!cambiados.has(paso) || !obj[k] || mismo(obj[k], a)) obj[k] = b;             // ese paso no se regrabó, o la IA no lo respetó
+  };
+  ["nombre", "telefono", "email", "ubicacion"].forEach(k => mantener(resultado, k, antes[k], ahora[k], "datosPersonales"));
+  // Perfil y habilidades se redactan con todo lo dictado: lo corregido se impone si no se ha
+  // vuelto a grabar nada; si hay algo nuevo, la IA ya los rehace contándolo (con la corrección como guía)
+  if (!cambiados.size){
+    if (!igualCV(antes.perfil, ahora.perfil)) resultado.perfil = ahora.perfil;
+    if (!igualCV(antes.habilidades, ahora.habilidades)) resultado.habilidades = ahora.habilidades.slice();
+  }
   const exp = Array.isArray(resultado.experiencia) ? resultado.experiencia : [];
   antes.experiencia.forEach((a, i) => {
     const b = ahora.experiencia[i];
@@ -3514,8 +3536,17 @@ function aplicarCambiosAMano(resultado, antes, ahora){
     const r = exp.find(x => [a.puesto, b.puesto].some(p => p && igualCV(x.puesto, p)))
            || exp.find(x => [a.empresa, b.empresa].some(e => e && igualCV(x.empresa, e)));
     if (!r) return;
-    ["puesto", "empresa", "fechas"].forEach(k => { if (!igualCV(a[k], b[k])) r[k] = b[k]; });
-    if (!igualCV(a.funciones, b.funciones)) r.funciones = b.funciones.slice(0, 4);
+    ["puesto", "empresa", "fechas"].forEach(k => mantener(r, k, a[k], b[k], "experiencia"));
+    if (igualCV(a.funciones, b.funciones)) return;
+    if (!cambiados.has("experiencia")){ r.funciones = b.funciones.slice(0, 4); return; }
+    // Se ha vuelto a grabar la experiencia: las tareas nuevas se suman, pero cada tarea que la
+    // persona escribió a mano tiene que seguir ahí (en su sitio)
+    const nuevas = Array.isArray(r.funciones) ? r.funciones.slice() : [];
+    b.funciones.forEach((f, j) => {
+      if (a.funciones.some(x => igualCV(x, f)) || nuevas.some(x => igualCV(x, f))) return;
+      if (j < nuevas.length) nuevas[j] = f; else nuevas.push(f);
+    });
+    r.funciones = nuevas.slice(0, 4);
   });
   const est = Array.isArray(resultado.estudios) ? resultado.estudios : [];
   antes.estudios.forEach((a, i) => {
@@ -3523,9 +3554,10 @@ function aplicarCambiosAMano(resultado, antes, ahora){
     if (!b) return;
     const r = est.find(x => [a.titulo, b.titulo].some(t => t && igualCV(x.titulo, t)));
     if (!r) return;
-    if (!igualCV(a.titulo, b.titulo)) r.titulo = b.titulo;
-    // En la hoja centro y año van juntos («IES X · 2015»): se pone la línea tal cual
-    if (!igualCV(a.centro, b.centro)){ r.centro = b.centro; r.año = ""; r.anio = ""; }
+    mantener(r, "titulo", a.titulo, b.titulo, "estudios");
+    // En la hoja centro y año van juntos («IES X · 2015»)
+    const centroR = [r.centro, r.año || r.anio].filter(Boolean).join(" · ");
+    if (!mismo(a.centro, b.centro) && (!cambiados.has("estudios") || !centroR || mismo(centroR, a.centro))){ r.centro = b.centro; r.año = ""; r.anio = ""; }
   });
   return resultado;
 }
@@ -3542,7 +3574,8 @@ const AR_DIEZ_A_19 = { "عشرة":10, "عشر":10, "حداش":11, "احداش":1
 const AR_DECENAS = { "عشرين":20, "عشرون":20, "ثلاثين":30, "تلاتين":30, "ثلاثون":30 };
 function anosArabesACifras(texto){
   if (!texto) return texto;
-  const p = texto.split(/(\s+)/);  // conserva los espacios
+  // La puntuación pegada ("وتمنطاش،") impedía reconocer el número: se separa y luego se vuelve a pegar
+  const p = texto.replace(/([^\s])([،,.؛؟!:])(?=\s|$)/g, "$1 $2").split(/(\s+)/);  // conserva los espacios
   const palabras = [];             // índices de p que son palabras
   p.forEach((t, i) => { if (t.trim()) palabras.push(i); });
   const sinY = w => w && w.startsWith("و") && w.length > 2 ? w.slice(1) : null;
@@ -3571,7 +3604,7 @@ function anosArabesACifras(texto){
   const cerrar = () => { salida.push(...(serie.length >= 7 ? [serie.map(CIFRA).join("")] : serie)); serie = []; };
   p.join("").trim().split(/\s+/).forEach(w => { if (CIFRA(w) !== undefined) serie.push(w); else { cerrar(); salida.push(w); } });
   cerrar();
-  return salida.join(" ");
+  return salida.join(" ").replace(/ ([،,.؛؟!:])(?=\s|$)/g, "$1");
 }
 
 // Lo mismo en euskera (sistema vigesimal): la IA convertía "hirurogei ordu" (60) en 32 y
@@ -3642,10 +3675,29 @@ function unirTelefonos(texto){
     });
 }
 
+// Palabras francesas y españolas del darija y el argelino que la IA confundía ("الكاريستا",
+// carretillero, salió como "barista"): se deja la palabra y se añade al lado su significado
+const GLOSARIO_DARIJA = [
+  [/^(كاريستا|كاريست|كاريسطا)$/, "carretillero"], [/^(سودور|سودير|سوداج)$/, "soldador / soldadura"],
+  [/^(نتواياج|ميناج)$/, "limpieza"], [/^(شمبرات|شامبرات|شومبرات)$/, "habitaciones"], [/^ماصون$/, "albañil"],
+  [/^بلومبيي$/, "fontanero"], [/^(إليكتريسيان|اليكتريسيان)$/, "electricista"], [/^شوفور$/, "conductor"],
+  [/^ريبونيدور$/, "reponedor"], [/^بيرمي$/, "carnet de conducir"], [/^(طوموبيل|طونوبيل)$/, "coche"],
+  [/^بلاستيك$/, "invernaderos"], [/^ريسطورا$/, "restaurante"], [/^أوطيل$/, "hotel"], [/^كوزينة$/, "cocina"],
+];
+function glosarioDarija(texto){
+  return texto.split(/(\s+)/).map(w => {
+    // Sin la puntuación final ni los prefijos pegados (و، ف، ب، ل، ال)
+    const base = w.replace(/[،,.؛؟!:]+$/, "");
+    const formas = [base, base.replace(/^ال/, ""), base.replace(/^[وفبل]/, ""), base.replace(/^[وفبل]ال/, "")];
+    const hit = GLOSARIO_DARIJA.find(([re]) => formas.some(f => re.test(f)));
+    return hit ? `${w} [${hit[1]}]` : w;
+  }).join("");
+}
+
 // Se prepara el dictado antes de mandarlo a la IA, según el idioma en que se habló
 function prepararDictado(texto){
   if (!texto) return texto;
-  const t = idiomaActual === "ar" ? anosArabesACifras(texto)
+  const t = idiomaActual === "ar" ? glosarioDarija(anosArabesACifras(texto))
           : idiomaActual === "eu" ? numerosVascosACifras(texto)
           : numerosEnCifras(texto);  // castellano (en otros idiomas no cambia nada)
   return unirTelefonos(t);
@@ -3660,6 +3712,42 @@ function formatearTelefono(t){
   return (m[1] ? "+34 " : "") + m[2].slice(0, 3) + " " + m[2].slice(3, 6) + " " + m[2].slice(6);
 }
 
+// Red de seguridad tras la IA: en un CV que no es en árabe no puede quedar texto en letras
+// árabes (salió "شركة كونستروكسيونيس أوريبي" como empresa); se quita ese trozo
+function limpiarAlfabetoAjeno(resultado){
+  if (!resultado || idiomaCVDestino === "ar") return resultado;
+  const fuera = s => typeof s === "string"
+    ? s.replace(/[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]+(\s+[؀-ۿݐ-ݿﭐ-﷿ﹰ-﻿]+)*/g, "").replace(/\(\s*\)/g, "").replace(/\s*,\s*,/g, ",").replace(/^[\s,·–-]+|[\s,·–-]+$/g, "").replace(/\s{2,}/g, " ")
+    : s;
+  ["nombre", "ubicacion", "perfil"].forEach(k => { resultado[k] = fuera(resultado[k]); });
+  (resultado.experiencia || []).forEach(e => { ["puesto", "empresa", "fechas"].forEach(k => { e[k] = fuera(e[k]); }); e.funciones = (e.funciones || []).map(fuera).filter(Boolean); });
+  (resultado.estudios || []).forEach(e => { ["titulo", "centro"].forEach(k => { e[k] = fuera(e[k]); }); });
+  resultado.formacion_complementaria = (resultado.formacion_complementaria || []).map(fuera).filter(Boolean);
+  resultado.habilidades = (resultado.habilidades || []).map(fuera).filter(Boolean);
+  // En España el puesto es "Peón", no "Obrero" (la IA lo seguía poniendo a veces)
+  if (idiomaCVDestino === "es") (resultado.experiencia || []).forEach(e => { if (typeof e.puesto === "string") e.puesto = e.puesto.replace(/^Obrero\b/i, "Peón"); });
+  return resultado;
+}
+
+// Lo dictado en la última generación del CV, por pasos: al volver a grabar, lo añadido se le
+// señala a la IA aparte (antes, en árabe, una corrección dicha al volver a grabar no se veía)
+// y las correcciones a mano solo se imponen en los pasos que no se han vuelto a grabar
+let ultimoDictado = null;
+const PASOS_DICTADO = ["datosPersonales", "experiencia", "estudios", "otros"];
+function anadidoAlVolverAGrabar(datos){
+  if (!ultimoDictado) return { lineas: [], cambiados: new Set() };
+  const lineas = [], cambiados = new Set();
+  const nombres = { datosPersonales: "Datos personales", experiencia: "Experiencia", estudios: "Estudios", otros: "Otros datos" };
+  PASOS_DICTADO.forEach(k => {
+    const antes = (ultimoDictado[k] || "").trim(), ahora = (datos[k] || "").trim();
+    if (antes === ahora) return;
+    cambiados.add(k);
+    const nuevo = ahora.startsWith(antes) ? ahora.slice(antes.length).trim() : ahora;
+    if (nuevo) lineas.push(`- ${nombres[k]}: """${nuevo}"""`);
+  });
+  return { lineas, cambiados };
+}
+
 function generarCV(){
   detenerEscucha();
   detenerCamara();
@@ -3671,7 +3759,10 @@ function generarCV(){
     otros:           document.querySelector('[data-texto-paso="4"]').value.trim(),
     cambiosAMano:    cambiosDeLaSesion(),
   };
-  ["datosPersonales", "experiencia", "estudios", "otros"].forEach(k => { datos[k] = prepararDictado(datos[k]); });
+  PASOS_DICTADO.forEach(k => { datos[k] = prepararDictado(datos[k]); });
+  const regrabado = anadidoAlVolverAGrabar(datos);
+  datos.anadido = regrabado.lineas;
+  const dictadoAhora = Object.fromEntries(PASOS_DICTADO.map(k => [k, datos[k]]));
   const cargoAntes = cargoManual;
 
   const t = TEXTOS[idiomaActual];
@@ -3693,8 +3784,17 @@ function generarCV(){
   llamarIA(PROMPT_SISTEMA, construirPromptUsuario(datos), 0.2)
     .then(resultado => revisarIdioma(resultado, datos))
     .then(resultado => {
-      correccionesSesion.forEach(x => aplicarCambiosAMano(resultado, x.antes, x.ahora));
+      limpiarAlfabetoAjeno(resultado);
+      // Si un trabajo se queda sin empresa (la IA la escribió en otro alfabeto y se ha quitado),
+      // se recupera la que tenía ese mismo trabajo en el CV anterior
+      if (cvSegunIA) (resultado.experiencia || []).forEach(e => {
+        if (e.empresa) return;
+        const previo = cvSegunIA.experiencia.find(p => p.empresa && (igualCV(p.puesto, e.puesto) || (p.fechas && p.fechas.replace(/\D/g, "") === String(e.fechas || "").replace(/\D/g, ""))));
+        if (previo) e.empresa = previo.empresa;
+      });
+      correccionesSesion.forEach(x => aplicarCambiosAMano(resultado, x.antes, x.ahora, regrabado.cambiados));
       pintarCV(resultado);
+      ultimoDictado = dictadoAhora;
       // Lo que pintó la IA (ya con las correcciones): base para detectar las siguientes
       cvSegunIA = leerCVBasico();
       // El subtítulo corregido a mano también se conserva al volver a grabar
