@@ -3117,6 +3117,7 @@ async function llamarIAUnaVez(promptSistema, promptUsuario, temperatura){
       throw error;
     }
     const cuerpo = await respuesta.json();
+    if (promptSistema === PROMPT_SISTEMA) redactadoConReserva = cuerpo.reserva === true;
     const texto = cuerpo.choices?.[0]?.message?.content || "";
     try {
       return JSON.parse(texto.replace(/```json|```/g, "").trim());
@@ -3282,8 +3283,14 @@ function notasIdiomaCV(codigo){
 // ("traductor profesional…") y lo manda a otro modelo, con su propio cupo.
 // Desde el 1-12-2026 también en castellano → castellano (el uso principal): las pruebas
 // mostraron disponibilidad sacada del voluntariado, funciones de 3 palabras, un oficial
-// "supervisando" y fechas como "201?" que la revisión corrige
-function necesitaRevision(){ return true; }
+// "supervisando" y fechas como "201?" que la revisión corrige.
+// Desde el 2-12-2026, en castellano → castellano solo si el CV no lo escribió el modelo principal
+// (el proxy avisa con "reserva"): ese ya sale bien y el código pule el resto (pulirCVCastellano…),
+// y así la revisión no gasta el doble de cupo en los días normales ni en los picos de un taller
+let redactadoConReserva = false;
+function necesitaRevision(){
+  return !(idiomaActual === "es" && idiomaCVDestino === "es") || redactadoConReserva;
+}
 const PROMPT_REVISION = `Eres un traductor profesional especializado en currículums y corrector nativo. Recibirás el JSON de un CV ya redactado y el texto que dictó la persona, y tu trabajo es dejar perfecto el CV, como lo dejaría un técnico de recursos humanos nativo:
 - Corrige ortografía, gramática, declinaciones, concordancia y erratas.
 - Sustituye toda palabra de otro idioma (también "present", "Grado Medio" sin traducir, nombres de idiomas como "Arabic" o "Spanish"…), calco o palabra inventada por el término genuino y habitual del idioma del CV. Si no existe una palabra exacta, usa una expresión clara en ese idioma.
@@ -3865,6 +3872,18 @@ function pulirCVCastellano(resultado, datos){
     if (ini) exp[j].fechas = fin && fin !== ini ? `${ini}–${fin}` : ini;
     exp.splice(i, 1);
   }
+  // "Disponibilidad inmediata" dicha y perdida en el CV ("Disponibilidad: Mañanas")
+  if (typeof resultado.otros_html === "string" && /(disponibilidad|incorporacion) inmediata|incorporarme (ya|ahora|inmediatamente)/.test(normalizarCV(datos && datos.otros)))
+    resultado.otros_html = resultado.otros_html.replace(/(<strong>\s*Disponibilidad:?\s*<\/strong>:?)\s*(?!Total|Inmediata)([^<\s][^<]*)/i,
+      (m, et, valor) => /inmediat/i.test(valor) ? m : `${et} Inmediata, ${valor.trim().charAt(0).toLowerCase()}${valor.trim().slice(1)}`);
+  // La ciudad donde vive puesta como empresa ("Santurtzi" en limpieza por horas, con qwen):
+  // si esa palabra solo se dijo en los datos personales y no al contar los trabajos, no es la empresa
+  const dichoPersonal = normalizarCV(datos && datos.datosPersonales);
+  const dichoTrabajos = normalizarCV(dichoExperiencia);
+  (resultado.experiencia || []).forEach(e => {
+    const emp = normalizarCV(String(e && e.empresa || "")).trim();
+    if (emp.length > 2 && dichoPersonal.includes(emp) && !dichoTrabajos.includes(emp)) e.empresa = "";
+  });
   const vistas = new Set();
   (resultado.experiencia || []).forEach(e => {
     if (!e || typeof e !== "object") return;
