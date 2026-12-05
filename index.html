@@ -4799,6 +4799,10 @@ async function descargarHojaComoPDF(elemento, nombreArchivo){
     ".pista-edicion::after{display:none!important;}" +
     "[contenteditable]{outline:none!important;}" +
     ".html2pdf__container *{animation:none!important;transition:none!important;}" +
+    // html2pdf centra su caja (margin:auto) en la ventana: en pantallas anchas quedaba en una
+    // x con decimales y la captura salía desplazada, con una franja blanca a la izquierda.
+    // Pegada arriba a la izquierda y con el ancho de la hoja, la captura empieza justo en ella
+    `.html2pdf__container{margin:0!important;left:0!important;right:auto!important;width:${PDF_ANCHO_PX}px!important;}` +
     "* {-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}";
   document.head.appendChild(estiloTemp);
 
