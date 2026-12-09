@@ -1401,6 +1401,9 @@
 <!-- ============== PIE: privacidad (Google Play exige la política dentro de la app) ============== -->
 <footer class="w-full max-w-2xl text-center text-xs mt-4" style="color:#6B6354">
   <a href="https://ilustradoae.github.io/cvoice-privacidad.html" class="underline" style="display:inline-block; min-height:44px; line-height:44px; padding:0 8px" data-i18n="pie_privacidad">Política de privacidad</a>
+  <!-- Valorar: solo dentro de la app (se muestra desde JS con EN_APP). Discreto a propósito: no
+       interrumpe el momento de enviar el CV. La app abre fuera los enlaces que no son de CVoice -->
+  <span id="pie-valorar" class="hidden"><span aria-hidden="true">·</span><a href="https://play.google.com/store/apps/details?id=com.illustratedstudio.cvoice" class="underline" style="display:inline-block; min-height:44px; line-height:44px; padding:0 8px" data-i18n="pie_valorar">Valorar en Google Play</a></span>
 </footer>
 
 <!-- ===== Modal: fuera de la app no se descarga (el PDF se guarda en el móvil desde la app) ===== -->
@@ -2299,7 +2302,7 @@ const TEXTOS_EXTRA = {
     cta_descargar: "DESCARGAR",
     app_titulo: "Descarga tu CV desde la app", app_desc: "La descarga del currículum en PDF está disponible en la app CVoice para Android.", app_boton: "Conseguir CVoice en Google Play", cerrar: "Cerrar",
     aviso_descargando: "Descargando tu currículum…",
-    aviso_pdf_error: "No se ha podido guardar el currículum. Pulsa descargar otra vez.", aviso_cv_guardado: "Currículum guardado en la carpeta Descargas.", pie_privacidad: "Política de privacidad",
+    aviso_pdf_error: "No se ha podido guardar el currículum. Pulsa descargar otra vez.", aviso_cv_guardado: "Currículum guardado en la carpeta Descargas.", pie_privacidad: "Política de privacidad", pie_valorar: "Valorar en Google Play",
     aria_grabar: "Grabar voz",
   },
   eu: {
@@ -2309,7 +2312,7 @@ const TEXTOS_EXTRA = {
     cta_descargar: "DESKARGATU",
     app_titulo: "Deskargatu zure CVa aplikaziotik", app_desc: "Curriculuma PDFn deskargatzeko aukera Androiderako CVoice aplikazioan dago.", app_boton: "Lortu CVoice Google Playn", cerrar: "Itxi",
     aviso_descargando: "Zure curriculuma deskargatzen…",
-    aviso_pdf_error: "Ezin izan da curriculuma gorde. Sakatu deskargatu berriro.", aviso_cv_guardado: "Curriculuma Deskargak karpetan gorde da.", pie_privacidad: "Pribatutasun-politika",
+    aviso_pdf_error: "Ezin izan da curriculuma gorde. Sakatu deskargatu berriro.", aviso_cv_guardado: "Curriculuma Deskargak karpetan gorde da.", pie_privacidad: "Pribatutasun-politika", pie_valorar: "Baloratu Google Play-n",
     aria_grabar: "Grabatu ahotsa",
   },
   en: {
@@ -2319,7 +2322,7 @@ const TEXTOS_EXTRA = {
     cta_descargar: "DOWNLOAD",
     app_titulo: "Download your CV in the app", app_desc: "Downloading your CV as a PDF is available in the CVoice app for Android.", app_boton: "Get CVoice on Google Play", cerrar: "Close",
     aviso_descargando: "Downloading your CV…",
-    aviso_pdf_error: "Your CV couldn't be saved. Tap download again.", aviso_cv_guardado: "CV saved to your Downloads folder.", pie_privacidad: "Privacy policy",
+    aviso_pdf_error: "Your CV couldn't be saved. Tap download again.", aviso_cv_guardado: "CV saved to your Downloads folder.", pie_privacidad: "Privacy policy", pie_valorar: "Rate on Google Play",
     aria_grabar: "Record voice",
   },
   fr: {
@@ -2329,7 +2332,7 @@ const TEXTOS_EXTRA = {
     cta_descargar: "TÉLÉCHARGER",
     app_titulo: "Téléchargez votre CV dans l'application", app_desc: "Le téléchargement du CV en PDF est disponible dans l'application CVoice pour Android.", app_boton: "Obtenir CVoice sur Google Play", cerrar: "Fermer",
     aviso_descargando: "Téléchargement de votre CV…",
-    aviso_pdf_error: "Impossible d'enregistrer votre CV. Appuyez de nouveau sur télécharger.", aviso_cv_guardado: "CV enregistré dans le dossier Téléchargements.", pie_privacidad: "Politique de confidentialité",
+    aviso_pdf_error: "Impossible d'enregistrer votre CV. Appuyez de nouveau sur télécharger.", aviso_cv_guardado: "CV enregistré dans le dossier Téléchargements.", pie_privacidad: "Politique de confidentialité", pie_valorar: "Noter sur Google Play",
     aria_grabar: "Enregistrer la voix",
   },
   de: {
@@ -2339,7 +2342,7 @@ const TEXTOS_EXTRA = {
     cta_descargar: "HERUNTERLADEN",
     app_titulo: "Laden Sie Ihren Lebenslauf in der App herunter", app_desc: "Der Download des Lebenslaufs als PDF ist in der CVoice-App für Android verfügbar.", app_boton: "CVoice bei Google Play holen", cerrar: "Schließen",
     aviso_descargando: "Ihr Lebenslauf wird heruntergeladen…",
-    aviso_pdf_error: "Ihr Lebenslauf konnte nicht gespeichert werden. Tippen Sie erneut auf Herunterladen.", aviso_cv_guardado: "Lebenslauf im Ordner „Downloads“ gespeichert.", pie_privacidad: "Datenschutzerklärung",
+    aviso_pdf_error: "Ihr Lebenslauf konnte nicht gespeichert werden. Tippen Sie erneut auf Herunterladen.", aviso_cv_guardado: "Lebenslauf im Ordner „Downloads“ gespeichert.", pie_privacidad: "Datenschutzerklärung", pie_valorar: "Auf Google Play bewerten",
     aria_grabar: "Sprache aufnehmen",
   },
   it: {
@@ -2349,7 +2352,7 @@ const TEXTOS_EXTRA = {
     cta_descargar: "SCARICA",
     app_titulo: "Scarica il tuo CV dall'app", app_desc: "Il download del curriculum in PDF è disponibile nell'app CVoice per Android.", app_boton: "Scarica CVoice da Google Play", cerrar: "Chiudi",
     aviso_descargando: "Download del tuo curriculum…",
-    aviso_pdf_error: "Non è stato possibile salvare il curriculum. Tocca di nuovo scarica.", aviso_cv_guardado: "Curriculum salvato nella cartella Download.", pie_privacidad: "Informativa sulla privacy",
+    aviso_pdf_error: "Non è stato possibile salvare il curriculum. Tocca di nuovo scarica.", aviso_cv_guardado: "Curriculum salvato nella cartella Download.", pie_privacidad: "Informativa sulla privacy", pie_valorar: "Valuta su Google Play",
     aria_grabar: "Registra voce",
   },
   pt: {
@@ -2359,7 +2362,7 @@ const TEXTOS_EXTRA = {
     cta_descargar: "DESCARREGAR",
     app_titulo: "Descarregue o seu currículo na app", app_desc: "Pode descarregar o currículo em PDF na app CVoice para Android.", app_boton: "Obter o CVoice no Google Play", cerrar: "Fechar",
     aviso_descargando: "A descarregar o seu currículo…",
-    aviso_pdf_error: "Não foi possível guardar o currículo. Toque novamente em descarregar.", aviso_cv_guardado: "Currículo guardado na pasta Transferências.", pie_privacidad: "Política de privacidade",
+    aviso_pdf_error: "Não foi possível guardar o currículo. Toque novamente em descarregar.", aviso_cv_guardado: "Currículo guardado na pasta Transferências.", pie_privacidad: "Política de privacidade", pie_valorar: "Avaliar no Google Play",
     aria_grabar: "Gravar voz",
   },
   ar: {
@@ -2369,7 +2372,7 @@ const TEXTOS_EXTRA = {
     cta_descargar: "تنزيل",
     app_titulo: "نزّل سيرتك الذاتية من التطبيق", app_desc: "تنزيل السيرة الذاتية بصيغة PDF متاح في تطبيق CVoice لنظام Android.", app_boton: "احصل على CVoice من Google Play", cerrar: "إغلاق",
     aviso_descargando: "جارٍ تنزيل سيرتك الذاتية…",
-    aviso_pdf_error: "تعذّر حفظ سيرتك الذاتية. اضغط على التنزيل مرة أخرى.", aviso_cv_guardado: "تم حفظ السيرة الذاتية في مجلد التنزيلات.", pie_privacidad: "سياسة الخصوصية",
+    aviso_pdf_error: "تعذّر حفظ سيرتك الذاتية. اضغط على التنزيل مرة أخرى.", aviso_cv_guardado: "تم حفظ السيرة الذاتية في مجلد التنزيلات.", pie_privacidad: "سياسة الخصوصية", pie_valorar: "قيّم التطبيق على Google Play",
     aria_grabar: "تسجيل الصوت",
   },
   zh: {
@@ -2379,7 +2382,7 @@ const TEXTOS_EXTRA = {
     cta_descargar: "下载",
     app_titulo: "在应用中下载你的简历", app_desc: "PDF 简历下载功能仅在 Android 版 CVoice 应用中提供。", app_boton: "在 Google Play 获取 CVoice", cerrar: "关闭",
     aviso_descargando: "正在下载你的简历…",
-    aviso_pdf_error: "简历未能保存。请再次点击下载。", aviso_cv_guardado: "简历已保存到“下载”文件夹。", pie_privacidad: "隐私政策",
+    aviso_pdf_error: "简历未能保存。请再次点击下载。", aviso_cv_guardado: "简历已保存到“下载”文件夹。", pie_privacidad: "隐私政策", pie_valorar: "在 Google Play 上评分",
     aria_grabar: "录音",
   },
   ja: {
@@ -2389,7 +2392,7 @@ const TEXTOS_EXTRA = {
     cta_descargar: "ダウンロード",
     app_titulo: "アプリで履歴書をダウンロード", app_desc: "PDF での履歴書ダウンロードは Android 版 CVoice アプリで利用できます。", app_boton: "Google Play で CVoice を入手", cerrar: "閉じる",
     aviso_descargando: "履歴書をダウンロードしています…",
-    aviso_pdf_error: "履歴書を保存できませんでした。もう一度ダウンロードを押してください。", aviso_cv_guardado: "履歴書を「ダウンロード」フォルダに保存しました。", pie_privacidad: "プライバシーポリシー",
+    aviso_pdf_error: "履歴書を保存できませんでした。もう一度ダウンロードを押してください。", aviso_cv_guardado: "履歴書を「ダウンロード」フォルダに保存しました。", pie_privacidad: "プライバシーポリシー", pie_valorar: "Google Play で評価する",
     aria_grabar: "音声を録音",
   },
   ro: {
@@ -2399,7 +2402,7 @@ const TEXTOS_EXTRA = {
     cta_descargar: "DESCARCĂ",
     app_titulo: "Descarcă CV-ul din aplicație", app_desc: "Descărcarea CV-ului în PDF este disponibilă în aplicația CVoice pentru Android.", app_boton: "Obține CVoice pe Google Play", cerrar: "Închide",
     aviso_descargando: "Se descarcă CV-ul tău…",
-    aviso_pdf_error: "CV-ul nu a putut fi salvat. Apasă din nou pe descarcă.", aviso_cv_guardado: "CV salvat în dosarul Descărcări.", pie_privacidad: "Politica de confidențialitate",
+    aviso_pdf_error: "CV-ul nu a putut fi salvat. Apasă din nou pe descarcă.", aviso_cv_guardado: "CV salvat în dosarul Descărcări.", pie_privacidad: "Politica de confidențialitate", pie_valorar: "Evaluează pe Google Play",
     aria_grabar: "Înregistrează vocea",
   },
   pl: {
@@ -2409,7 +2412,7 @@ const TEXTOS_EXTRA = {
     cta_descargar: "POBIERZ",
     app_titulo: "Pobierz CV w aplikacji", app_desc: "Pobieranie CV w PDF jest dostępne w aplikacji CVoice na Androida.", app_boton: "Pobierz CVoice z Google Play", cerrar: "Zamknij",
     aviso_descargando: "Pobieranie Twojego CV…",
-    aviso_pdf_error: "Nie udało się zapisać CV. Naciśnij ponownie pobierz.", aviso_cv_guardado: "CV zapisane w folderze Pobrane.", pie_privacidad: "Polityka prywatności",
+    aviso_pdf_error: "Nie udało się zapisać CV. Naciśnij ponownie pobierz.", aviso_cv_guardado: "CV zapisane w folderze Pobrane.", pie_privacidad: "Polityka prywatności", pie_valorar: "Oceń w Google Play",
     aria_grabar: "Nagraj głos",
   },
   uk: {
@@ -2419,7 +2422,7 @@ const TEXTOS_EXTRA = {
     cta_descargar: "ЗАВАНТАЖИТИ",
     app_titulo: "Завантажте резюме в застосунку", app_desc: "Завантаження резюме у PDF доступне в застосунку CVoice для Android.", app_boton: "Отримати CVoice у Google Play", cerrar: "Закрити",
     aviso_descargando: "Завантаження вашого резюме…",
-    aviso_pdf_error: "Не вдалося зберегти резюме. Натисніть «Завантажити» ще раз.", aviso_cv_guardado: "Резюме збережено в папці «Завантаження».", pie_privacidad: "Політика конфіденційності",
+    aviso_pdf_error: "Не вдалося зберегти резюме. Натисніть «Завантажити» ще раз.", aviso_cv_guardado: "Резюме збережено в папці «Завантаження».", pie_privacidad: "Політика конфіденційності", pie_valorar: "Оцінити в Google Play",
     aria_grabar: "Записати голос",
   },
   ru: {
@@ -2429,7 +2432,7 @@ const TEXTOS_EXTRA = {
     cta_descargar: "СКАЧАТЬ",
     app_titulo: "Скачайте резюме в приложении", app_desc: "Скачивание резюме в PDF доступно в приложении CVoice для Android.", app_boton: "Скачать CVoice в Google Play", cerrar: "Закрыть",
     aviso_descargando: "Скачиваем ваше резюме…",
-    aviso_pdf_error: "Не удалось сохранить резюме. Нажмите «Скачать» ещё раз.", aviso_cv_guardado: "Резюме сохранено в папке «Загрузки».", pie_privacidad: "Политика конфиденциальности",
+    aviso_pdf_error: "Не удалось сохранить резюме. Нажмите «Скачать» ещё раз.", aviso_cv_guardado: "Резюме сохранено в папке «Загрузки».", pie_privacidad: "Политика конфиденциальности", pie_valorar: "Оценить в Google Play",
     aria_grabar: "Записать голос",
   },
 };
@@ -3117,6 +3120,7 @@ async function llamarIAUnaVez(promptSistema, promptUsuario, temperatura){
       throw error;
     }
     const cuerpo = await respuesta.json();
+    if (promptSistema === PROMPT_SISTEMA) redactadoConReserva = cuerpo.reserva === true;
     const texto = cuerpo.choices?.[0]?.message?.content || "";
     try {
       return JSON.parse(texto.replace(/```json|```/g, "").trim());
@@ -3139,9 +3143,9 @@ const PROMPT_SISTEMA = `Eres un redactor experto en currículums vitae con 20 a�
 
 2. FORMATO DE DATOS: Convierte números hablados a cifras copiando cada dígito exactamente, uno por uno, sin añadir ni quitar ninguno (seis cero cero uno uno uno dos dos dos → 600 111 222). Convierte emails hablados (arroba hotmail punto com → @hotmail.com). Nombres en MAYÚSCULAS.
 
-3. TONO PROFESIONAL: Redacta las funciones como lo haría un técnico de selección en un CV: cada una empieza por un verbo en INFINITIVO (nunca en pasado como "Recogía" o "Ayudaba", ni en gerundio), usa el vocabulario técnico del oficio y describe la tarea real con precisión y sin relleno ("con cuidado", "para entregarlo"). Ejemplos de nivel: "Preparar mortero y suministrar material al oficial de albañilería", "Recolectar tomate en invernadero según criterios de madurez y calidad", "Atender al cliente en barra y sala y gestionar el cobro en TPV". Verbos concretos del oficio ("Atender", "Preparar", "Cargar y descargar", "Limpiar", "Reponer", "Cobrar", "Montar", "Conducir"). "Coordinar", "Supervisar", "Liderar", "Optimizar" o "Gestionar equipos/rutas" solo si la persona dijo que tenía esa responsabilidad: nunca atribuyas un nivel superior al del puesto. Nunca uses lenguaje coloquial en el CV. Adapta el vocabulario al sector que se deduce del trabajo (construcción, hostelería, logística, salud, ventas, etc.).
+3. TONO PROFESIONAL: Redacta las funciones como lo haría un técnico de selección en un CV: cada una empieza por un verbo en INFINITIVO (nunca en pasado como "Recogía" o "Ayudaba", ni en gerundio), usa el vocabulario técnico del oficio y describe la tarea real con precisión y sin relleno ("con cuidado", "para entregarlo"). Ejemplos de nivel: "Preparar mortero y suministrar material al oficial de albañilería", "Recolectar tomate en invernadero según criterios de madurez y calidad", "Atender al cliente en barra y sala y gestionar el cobro". Verbos concretos del oficio ("Atender", "Preparar", "Cargar y descargar", "Limpiar", "Reponer", "Cobrar", "Montar", "Conducir"). "Coordinar", "Supervisar", "Liderar", "Optimizar" o "Gestionar equipos/rutas" solo si la persona dijo que tenía esa responsabilidad: nunca atribuyas un nivel superior al del puesto. Nunca uses lenguaje coloquial en el CV. Adapta el vocabulario al sector que se deduce del trabajo (construcción, hostelería, logística, salud, ventas, etc.).
 
-4. EXPERIENCIA LABORAL: Ordena cronológico inverso (lo más reciente primero). Para cada puesto incluye: título del puesto (profesional y específico), empresa/ciudad, fechas (solo las que diga la persona; si no las dice, deja el campo vacío: nunca inventes fechas ni escribas marcadores como "20XX"), y 3-4 viñetas con funciones concretas usando verbos de acción. Cada viñeta es una frase breve de 6 a 14 palabras con un poco de contexto (no solo 2-3 palabras): "Cargar y descargar camiones con carretilla elevadora en el almacén", no "Cargar camiones". Si dos trabajos son del mismo oficio o parecidos, redacta sus funciones con palabras distintas (mismo significado) y con lo propio de cada uno: nunca copies las mismas frases en dos puestos.
+4. EXPERIENCIA LABORAL: Ordena cronológico inverso (lo más reciente primero). Para cada puesto incluye: título del puesto (profesional y específico), empresa/ciudad, fechas (solo las que diga la persona; si no las dice, deja el campo vacío: nunca inventes fechas ni escribas marcadores como "20XX"), y 3-4 viñetas con funciones concretas usando verbos de acción. Cada viñeta es una frase breve de 6 a 14 palabras con un poco de contexto (no solo 2-3 palabras): "Cargar y descargar mercancía de los camiones en el muelle del almacén", no "Cargar camiones". El contexto sale de lo que dijo la persona y de lo propio del puesto: nunca añadas máquinas, herramientas, programas, productos o detalles que no dijo (carretilla elevadora, TPV, grúa, "sellar", "con cuidado"…). Si dos trabajos son del mismo oficio o parecidos, redacta sus funciones con palabras distintas (mismo significado) y con lo propio de cada uno: nunca copies las mismas frases en dos puestos.
 
 5. ESTUDIOS: Separa título oficial, centro educativo, año. Agrupa cursos cortos como "Formación complementaria". Ordena los estudios y los cursos también de lo más reciente a lo más antiguo.
 
@@ -3208,10 +3212,10 @@ const CONVENCIONES_CV = {
 // convertidos (rumano "două mii nouăsprezece" → 2009, darija "ألفين وتمنطاش" → 2008), palabras
 // de darija mal entendidas y títulos extranjeros confundidos con la ESO
 const NOTAS_HABLA = {
-  ar: `La persona puede hablar en darija (árabe marroquí) o argelino. Números: واحد 1, جوج/زوج 2, تلاتة 3, ربعة 4, خمسة 5, ستة 6, سبعة 7, تمنية 8, تسعود 9, عشرة 10, حضاش 11, طناش 12, تلطاش 13, ربعطاش 14, خمسطاش 15, سطاش 16, سبعطاش 17, تمنطاش 18, تسعطاش 19, عشرين 20; "ألفين وتمنطاش" = 2018, "ألفين وعشرين" = 2020, "ألفين وواحد وعشرين" = 2021, "ألفين وجوج وعشرين" = 2022; "من … حتى …" = de … a …. Palabras: دابا = ahora, خدمت = trabajé, البني = la construcción, الضص/الضيص = mortero/cemento, الياجور = ladrillos, الفاكية = la fruta, الفلاحة = la agricultura, قريت = estudié, ما خديتهاش = no la obtuve, البيرمي = el carnet de conducir, الطوموبيل = el coche, السبانيول = el español, كنهضر = hablo. "الباكالوريا" = Bachillerato marroquí. Emails: أروباز / أروبا / أروبيس = @, بوان / نقطة = punto, تيري = guion, جيميل = gmail, هوتميل = hotmail, ياهو = yahoo, كوم = com. La "ف" o "ب" pegada delante es "en" (فبلباو = en Bilbao). Ciudades: بلباو / بيلباو = Bilbao, باراكالدو = Barakaldo, غيتشو / خيتشو = Getxo (nunca Gijón), سانتورسي = Santurtzi, بورتوغاليتي = Portugalete, سيستاو = Sestao, باساوري = Basauri, دونوستي / سان سيباستيان = Donostia-San Sebastián, فيتوريا = Vitoria-Gasteiz, لمرية / ألمرية = Almería, مورسية = Murcia, طنجة = Tánger, وهران = Orán, الدار البيضاء / كازا = Casablanca. "البلاستيك" en el campo = los invernaderos.
+  ar: `La persona puede hablar en darija (árabe marroquí) o argelino. Números: واحد 1, جوج/زوج 2, تلاتة 3, ربعة 4, خمسة 5, ستة 6, سبعة 7, تمنية 8, تسعود 9, عشرة 10, حضاش 11, طناش 12, تلطاش 13, ربعطاش 14, خمسطاش 15, سطاش 16, سبعطاش 17, تمنطاش 18, تسعطاش 19, عشرين 20; los años y teléfonos ya llegan en cifras; "من … حتى …" = de … a …. Palabras: دابا = ahora, خدمت = trabajé, البني = la construcción, الضص/الضيص = mortero/cemento, الياجور = ladrillos, الفاكية = la fruta, الفلاحة = la agricultura, قريت = estudié, ما خديتهاش = no la obtuve, السبانيول = el español, كنهضر = hablo. "الباكالوريا" = Bachillerato marroquí. En emails, تيري = guion. La "ف" o "ب" pegada delante es "en" (فبلباو = en Bilbao). Ciudades: بلباو / بيلباو = Bilbao, باراكالدو = Barakaldo, غيتشو / خيتشو = Getxo (nunca Gijón), سانتورسي = Santurtzi, بورتوغاليتي = Portugalete, سيستاو = Sestao, باساوري = Basauri, دونوستي / سان سيباستيان = Donostia-San Sebastián, فيتوريا = Vitoria-Gasteiz, لمرية / ألمرية = Almería, مورسية = Murcia, طنجة = Tánger, وهران = Orán, الدار البيضاء / كازا = Casablanca.
 Corregirse al hablar: "لا" / "ماشي" / "لا ماشي" / "ولا ماشي" / "سمح ليا" + lo nuevo = la persona corrige lo anterior y vale lo nuevo (ej. "من 2018 … ولا ماشي من 2018، كان من 2016" → el trabajo empezó en 2016).
 Argelino: تاع = de, ضرك / دركا = ahora, مليح = bien, نيمرو = número, لاداريس = la dirección o el email.
-Palabras francesas y españolas muy usadas en darija y argelino (tradúcelas por su oficio, nunca por otro): النتواياج / الميناج = limpieza; الشمبرات / الشامبرات = habitaciones (limpiar habitaciones de un hotel = Camarera/o de pisos); الأوطيل = hotel; الريسطورا = restaurante; الكوزينة = cocina; الماعن = platos (fregar platos); سودور / سودير = soldador, السودور / السوداج = soldadura; ماصون = albañil; بلومبيي = fontanero; إليكتريسيان = electricista; شوفور = conductor; ريبونيدور = reponedor; لاكيس = la caja; كاريستا / الكلارك = carretillero; البيرمي = carnet de conducir; الطوموبيل / الطونوبيل = coche.
+Palabras prestadas: llevan al lado su significado entre corchetes (úsalo); además الماعن = platos (fregar platos), لاكيس = la caja, الكلارك = carretillero; limpiar habitaciones de un hotel = Camarera/o de pisos.
 Estudios: "إعدادي" = secundaria (colegio, equivale a la ESO); "التالتة إعدادي" = 3.º de secundaria; "الثانوي" / "الليسي" = bachillerato; "الباك" / "الباكالوريا" = bachillerato (examen final): "ما جبتش الباك" / "ما خديتهاش" = Bachillerato sin finalizar. "التكوين المهني" = Formación Profesional.
 Niveles: "بطلاقة" / "مزيان بزاف" = avanzado (nunca "nativo": nativo es solo la lengua materna); "مزيان" / "مليح" = intermedio o avanzado; "شوية" = básico.
 Género: femenino solo si habla en femenino ("ساكنة", "كنت خدامة") o el nombre es de mujer (فاطمة، خديجة، مريم…); si habla en masculino ("عملت ممرضا", "كنت خدام") o el nombre es de hombre (عمر، كريم، يوسف…), en masculino.
@@ -3229,29 +3233,42 @@ Quien habla en árabe tiene el árabe como lengua materna: "Árabe: nativo" siem
 // 25-11-2026 (9 idiomas → español) mostraron trabajos llevados a otro país, empresas "corregidas"
 // a otra palabra, la lengua materna como "intermedio", estudios extranjeros convertidos en
 // títulos españoles o "en curso" cuando se dejaron, y puestos mal traducidos
+// Reglas para todos. Las que solo sirven cuando se habla en otro idioma u otro alfabeto van
+// aparte (REGLAS_OTRO_IDIOMA): el proveedor no admite peticiones de más de ~8.000 tokens y
+// el 2-12-2026 la plantilla del euskera ya pasaba del límite del proxy (25.000 caracteres)
 const REGLAS_CALIDAD = `
 REGLAS DE CALIDAD (obligatorias):
-- Si la persona se corrige al hablar ("no, era…", "me equivoqué", "mejor pon…", "لا، كنت…", "non, c'était…", "sorry, I meant…"), vale lo último que dijo.
+- Si la persona se corrige al hablar ("no, era…", "me equivoqué", "mejor pon…"), vale lo último que dijo.
 - Nombre y apellidos de la persona con la misma ortografía con la que se dictaron (nunca "Ospina" → "Ospiña").
-- Ningún dato inventado: ni nombres de centros o empresas ("Centro de Formación Profesional", "Escuela X"), ni años, ni fechas como "verano 2025", ni categorías del carnet. Si no se dijo, se deja vacío o solo con lo que se sepa. Los ejemplos de estas instrucciones nunca son datos de la persona: no copies de ellos ningún nombre, email ni teléfono.
-- Nada coloquial en el CV: "lo que haga falta", "cuando sea" → "Total"; "tout de suite" / "right away" → "Inmediata"; "a temps plein" / "full time" → "Jornada completa".
-- Sin barras de género ("Limpiador/a", "Profesor/a"): el puesto en el género de la persona (por su nombre o por cómo habla). Si de verdad no se sabe, en masculino.
-- Títulos españoles antiguos con su nombre real, nunca cambiados a los actuales: "Graduado Escolar (EGB)", "BUP", "COU", "FP1", "FP2" (el Graduado Escolar NO es la ESO).
-- Carnet de conducir de otro país: "Sí (de Marruecos)" y, si la persona dijo que no vale aquí, "de Pakistán, pendiente de convalidar"; nunca inventes la categoría.
-- Cada trabajo, en el lugar donde la persona dijo que lo hizo: nunca lo pases a otra ciudad ni a otro país. Si no dijo dónde, pon solo la empresa o el tipo de empresa, sin ciudad: nunca le pongas la ciudad del trabajo anterior (ej. "trabajé de cajera en Cracovia y ahora trabajo en un hotel" → la empresa del segundo es solo "Hotel").
-- Empresas tal como se dijeron. Solo corrige una empresa conocida mal reconocida (Mercadona, Eroski, Lidl); nunca cambies un nombre por otra palabra parecida (ej. "Garbialdi" sigue siendo "Garbialdi"). Un nombre de empresa dicho en otro alfabeto se transcribe letra a letra a su forma española (كونستروكسيونيس أوريبي → Construcciones Oribi), nunca se traduce ni se inventa otro.
-- Ciudades de España con su nombre oficial (o el habitual en el idioma del CV, ej. "Bilbo" en euskera) aunque se dijeran en otro idioma o alfabeto (بلباو → Bilbao, باراكالدو → Barakaldo, Більбао → Bilbao, Сан-Себастьян → San Sebastián). Ciudades extranjeras con su nombre habitual en el idioma del CV (Járkov, Cracovia, Tiflis, Tánger, Dakar).
-- Idiomas: el idioma en el que habla la persona es su lengua materna ("nativo", traducido) salvo que diga otro nivel para él. Un nivel dicho después de una lista se refiere solo al último idioma de la lista. A los demás idiomas sin nivel no les pongas ninguno. Ejemplos: dictado en ruso "говорю на грузинском русском и испанском средне" → "Georgiano, ruso nativo, español intermedio"; dictado en ucraniano "українською російською англійською на середньому рівні" → "Ucraniano nativo, ruso, inglés intermedio"; dictado en francés "je parle arabe français et espagnol moyen" → "Árabe, francés nativo, español intermedio".
-- Estudios de otro país: equivalente en el sistema español + entre paréntesis la sigla o el nombre original si es conocido y el país. Si no lo terminó, no aprobó el examen final o no tiene el título: "sin finalizar" (nunca "en curso" si lo dejó). Nunca lo conviertas en un título español sin el país, ni subas de nivel (un año de universidad no es un Grado Medio). Ejemplos: "Bachillerato (Marruecos), sin finalizar"; "Educación secundaria (BFEM, Senegal)"; "Educación secundaria superior (WAEC, Nigeria)"; "Estudios universitarios de Informática (Nigeria), sin finalizar"; "Grado universitario en Contabilidad y Auditoría (Ucrania)"; "Bachillerato (Liceo, Rumanía), sin título de bacalaureat"; "Educación secundaria (Matric, Pakistán)"; "Bachillerato en Comercio (Intermediate, Pakistán)"; "Formación Profesional de Grado Medio en Albañilería (CAP, Francia)"; "Bachillerato (Bachiller, Colombia)"; "Técnico en Contabilidad (SENA, Colombia)". Nunca pongas a los estudios un año que no se dijo.
-- TODO estudio hecho fuera de España lleva el país entre paréntesis en el título, también el bachillerato y los cursos (ej. "Bachillerato (China)", "Curso técnico de Enfermería (Brasil), sin finalizar").
-- "Un poco", "a little", "un peu", "puțin", "трохи", "немного", "trochę", "一点点", "شوية" = nivel básico. "Con fluidez", "fluently", "couramment", "بطلاقة" = avanzado; "nativo" solo para la lengua materna.
-- Puestos y perfil en femenino si la persona es una mujer (nombre de mujer o formas femeninas al hablar: "pracowałam", "працювала", "cuidadora", "serveuse").
-- Las palabras genéricas de otro idioma se traducen ("boutique" → tienda, "firma" → empresa, "magazin" → tienda); solo se dejan los nombres propios. En el CV no puede quedar ninguna palabra en otro alfabeto (árabe, cirílico, chino…): tradúcela o transcríbela (ej. "شركة تاع الحديد" → "empresa siderúrgica").
-- Nunca inventes una ciudad, centro o empresa que no se entienda: si una palabra no está clara, déjala fuera.
+- Ningún dato inventado: ni nombres de centros o empresas ("Centro de Formación Profesional", "Escuela X"), ni años, ni categorías del carnet. Si no se dijo, se deja vacío o solo con lo que se sepa. Los ejemplos de estas instrucciones nunca son datos de la persona.
+- Fechas: solo años que se dijeron o que salen exactos de lo dicho ("el año pasado" = año actual − 1). "En verano", "hace tiempo" o "muchos años" sin año → sin fecha; "desde 2010" sin fin → nunca un año de fin inventado.
+- Nada coloquial: "lo que haga falta", "cuando sea" → "Total". Disponibilidad: solo lo que dijo sobre cuándo puede trabajar; los días de un voluntariado o de los estudios NO son disponibilidad. Si no lo dijo, no la pongas.
+- Sin barras de género ("Limpiador/a"): puestos y perfil en el género de la persona (por su nombre o por cómo habla); si no se sabe, en masculino.
+- Títulos españoles antiguos con su nombre real: "Graduado Escolar (EGB)", "BUP", "COU", "FP1", "FP2" (el Graduado Escolar NO es la ESO).
+- Carnet de conducir de otro país: "Sí (de Marruecos)"; si dijo que no vale aquí, "de Pakistán, pendiente de convalidar".
+- Cada trabajo, en el lugar donde se dijo; si no dijo dónde, solo la empresa o el tipo de empresa, nunca la ciudad de otro trabajo.
+- Empresas tal como se dijeron. Solo corrige una empresa conocida mal reconocida (Mercadona, Eroski, Lidl); nunca cambies un nombre por otra palabra parecida ("Garbialdi" sigue siendo "Garbialdi"). Ciudades de España con su nombre oficial (o el habitual en el idioma del CV, ej. "Bilbo" en euskera). Nunca inventes una ciudad, centro o empresa que no se entienda.
+- Si subió de categoría en la misma empresa ("empecé de peón y luego oficial de primera"), es UN solo trabajo con el puesto más alto ("Oficial de primera de albañilería") y las fechas de todo el tiempo en esa empresa; nunca le bajes la categoría ni partas el trabajo en dos.
+- Las fechas son solo los años que dijo. Si dijo la edad a la que empezó ("con 15 años") pero también el año ("desde 1992"), usa el año; nunca calcules uno.
+- Las tareas típicas que añadas para completar un puesto son las más básicas del oficio; nunca dinero, gestión o documentación que no dijo (facturación, pagos, devoluciones, horarios, inventario).
+- Idiomas: el idioma en el que habla la persona es su lengua materna ("nativo") salvo que diga otro nivel. Un nivel dicho tras una lista es solo del último idioma. Niveles oficiales (A1…C2, First, EGA) tal cual: "euskera nivel B2" → "Euskera B2", nunca "intermedio". "Un poco" = básico; "con fluidez" = avanzado.
+- Estudios: todo lo que dijo que estudió aparece, aunque diga antes "no tengo estudios". Lo que empezó y dejó va con "sin finalizar" ("Grado Medio en Electricidad, sin finalizar"), nunca quitado ni como terminado. Estudios de otro país: su equivalente con el país entre paréntesis, nunca un título español sin el país ni de más nivel (la ESO es solo española): "Educación secundaria (Perú)", "Bachillerato (Bachiller, Colombia)", "Técnico en Contabilidad (SENA, Colombia)", "Bachillerato (Marruecos), sin finalizar". Nunca un año que no se dijo.
 - Perfil: los años de experiencia de una profesión son solo los de los trabajos de esa profesión.`;
+const REGLAS_OTRO_IDIOMA = `
+- Autocorrecciones en otros idiomas: "لا، كنت…", "non, c'était…", "sorry, I meant…" → vale lo último. "Tout de suite" / "right away" → "Inmediata"; "à temps plein" / "full time" → "Jornada completa".
+- Un nombre de empresa dicho en otro alfabeto se transcribe letra a letra (كونستروكسيونيس أوريبي → Construcciones Oribi), nunca se traduce ni se inventa otro. Ciudades dichas en otro alfabeto con su nombre oficial (بلباو → Bilbao, Більбао → Bilbao); las extranjeras, con su nombre habitual (Járkov, Cracovia, Tánger).
+- Idiomas, ejemplos: "je parle arabe français et espagnol moyen" → "Árabe, francés nativo, español intermedio"; "говорю на грузинском русском и испанском средне" → "Georgiano, ruso nativo, español intermedio". "A little", "un peu", "puțin", "трохи", "trochę", "شوية" = básico; "fluently", "couramment", "بطلاقة" = avanzado.
+- Más estudios de otro país: "Educación secundaria (BFEM, Senegal)", "Educación secundaria superior (WAEC, Nigeria)", "Grado universitario en Contabilidad (Ucrania)", "Bachillerato (Liceo, Rumanía), sin título de bacalaureat", "Educación secundaria (Matric, Pakistán)", "Formación Profesional de Grado Medio en Albañilería (CAP, Francia)". Todo estudio de fuera lleva el país, también los cursos.
+- Femenino también por cómo habla: "pracowałam", "працювала", "serveuse".
+- Las palabras genéricas de otro idioma se traducen ("boutique" → tienda, "magazin" → tienda). En el CV no puede quedar ninguna palabra en otro alfabeto: tradúcela o transcríbela ("شركة تاع الحديد" → "empresa siderúrgica").`;
+// Quien habla en castellano o en euskera no necesita las reglas de otros idiomas y alfabetos
+const hablaOtroIdioma = () => !["es", "eu"].includes(idiomaActual);
 // Nombres de puesto habituales en España para los oficios que más se dictan en otros idiomas
 const PUESTOS_EN_ESPANA = `
 - Puestos con el nombre habitual en España, nunca calcos: kitchen porter / plongeur → Friegaplatos; security guard / agent de sécurité / охранник → Vigilante de seguridad; housekeeper / femme de chambre / pokojówka / горничная / покоївка → Camarera de pisos; cleaner / agent de nettoyage / faxineira / sprzątaczka → Limpiador; caregiver / cuidadora de idosos / доглядальниця / aide à domicile → Cuidador de personas mayores; truck driver / șofer de camion / водитель → Conductor de camión; warehouse worker / magasinier → Mozo de almacén; labourer / разнорабочий / manœuvre → Peón; farm worker / ouvrier agricole / الفلاحة → Peón agrícola; trabajo en "los plásticos" (البلاستيك) de Almería = invernaderos; harvest / cules de struguri → Temporero de la vendimia; плиточник / carreleur → Alicatador; welder / soudeur / сварщик → Soldador; waiter / serveur / ober → Camarero; shop assistant / vendeur → Dependiente; cashier / kasjerka → Cajero; accountant / бухгалтер / comptable → Contable; sprzedawczyni / vendeuse → Dependienta. En femenino cuando la persona es una mujer (Limpiadora, Cuidadora, Camarera…). Español de España: nunca "Chofer", "Obrero", "Contador", "Brindar", "Puertera". No añadas tareas sanitarias ("Administrar medicación") si la persona no las dijo.`;
+
+const PUESTOS_CASTELLANO = `
+- Español de España: nunca "Chofer", "Obrero", "Contador", "Brindar", "Puertera". No añadas tareas sanitarias ("Administrar medicación") si la persona no las dijo.`;
 
 function notasHabla(codigo){
   return NOTAS_HABLA[codigo] ? `\nPautas del idioma hablado: ${NOTAS_HABLA[codigo]}` : "";
@@ -3267,7 +3284,16 @@ function notasIdiomaCV(codigo){
 // transliterados) y cuando se habla en otro idioma (años dichos con palabras mal convertidos,
 // emails en cirílico), así que se hace en esos dos casos. El proxy admite este prompt
 // ("traductor profesional…") y lo manda a otro modelo, con su propio cupo.
-function necesitaRevision(){ return idiomaCVDestino !== "es" || idiomaActual !== "es"; }
+// Desde el 1-12-2026 también en castellano → castellano (el uso principal): las pruebas
+// mostraron disponibilidad sacada del voluntariado, funciones de 3 palabras, un oficial
+// "supervisando" y fechas como "201?" que la revisión corrige.
+// Desde el 2-12-2026, en castellano → castellano solo si el CV no lo escribió el modelo principal
+// (el proxy avisa con "reserva"): ese ya sale bien y el código pule el resto (pulirCVCastellano…),
+// y así la revisión no gasta el doble de cupo en los días normales ni en los picos de un taller
+let redactadoConReserva = false;
+function necesitaRevision(){
+  return !(idiomaActual === "es" && idiomaCVDestino === "es") || redactadoConReserva;
+}
 const PROMPT_REVISION = `Eres un traductor profesional especializado en currículums y corrector nativo. Recibirás el JSON de un CV ya redactado y el texto que dictó la persona, y tu trabajo es dejar perfecto el CV, como lo dejaría un técnico de recursos humanos nativo:
 - Corrige ortografía, gramática, declinaciones, concordancia y erratas.
 - Sustituye toda palabra de otro idioma (también "present", "Grado Medio" sin traducir, nombres de idiomas como "Arabic" o "Spanish"…), calco o palabra inventada por el término genuino y habitual del idioma del CV. Si no existe una palabra exacta, usa una expresión clara en ese idioma.
@@ -3278,13 +3304,21 @@ const PROMPT_REVISION = `Eres un traductor profesional especializado en currícu
 - La disponibilidad nunca es solo "Sí": escribe lo que se dijo (ej. "Total", "Mañanas"). Quita del perfil lo que no se dijo ("incorporación inmediata", "coordinar equipos"…) y cambia cada habilidad que suponga una máquina, permiso o programa que no se mencionó por otra que sí se deduzca de lo dicho. Nunca escribas "(sin especificar)" ni similares: si no se dijo la empresa, deja solo lo que se sepa (ej. "Hotel", la ciudad).
 - Nunca cambies la ortografía del nombre y los apellidos de la persona.
 - No acortes las funciones: cada una es una frase breve con un poco de contexto (6 a 14 palabras). Si dos puestos tienen frases iguales, cambia la redacción de uno manteniendo el significado.
-- Funciones con redacción profesional de CV: SIEMPRE empiezan por un verbo en infinitivo (cambia "Recogía tomates" por "Recolectar tomate…", "Ayudaba al albañil" por "Asistir al oficial de albañilería…"), con vocabulario técnico del oficio y sin relleno coloquial. Cada puesto con 3 o 4 funciones: si tiene menos, añade tareas típicas y sencillas de ese mismo puesto.
+- Funciones con redacción profesional de CV: SIEMPRE empiezan por un verbo en infinitivo (cambia "Recogía tomates" por "Recolectar tomate…", "Ayudaba al albañil" por "Asistir al oficial de albañilería…"), con vocabulario técnico del oficio y sin relleno coloquial. Cada puesto con 3 o 4 funciones: si tiene menos, añade tareas típicas y sencillas de ese mismo puesto. Quita de las funciones toda máquina, herramienta o programa que no aparezca en el dictado (ej. "carretilla elevadora" si no la mencionó).
 - Siglas de títulos extranjeros (CAP, BEP, BFEM, WAEC, Matric, Intermediate, SENA…) nunca solas: equivalente en el idioma del CV y la sigla con el país entre paréntesis (ej. "Formación Profesional de Grado Medio en Albañilería (CAP, Francia)").
 - Estudios hechos en otro país: su equivalente con el país entre paréntesis (ej. "Bachillerato (Ucrania)"); "sin finalizar" si no lo terminó o no tiene el título (nunca "en curso" si lo dejó), y nunca de un nivel superior al que dijo.
 - Cada trabajo, en la ciudad o el país donde se dijo que se hizo (nunca en otro); empresas tal como se dijeron, sin cambiarlas por otra palabra parecida; ciudades de España con su nombre oficial.
 - Idiomas: el idioma en el que habló la persona es su lengua materna salvo que dijera otro nivel para él; un nivel dicho tras una lista es solo del último idioma.
 - Puestos con el nombre habitual en el país del CV (en España: Friegaplatos, Vigilante de seguridad, Camarera de pisos, Conductor de camión, Peón…), nunca un calco. Funciones con tareas reales del puesto: quita "Coordinar", "Supervisar", "Optimizar"… si la persona no dijo esa responsabilidad.
 - Mismo género gramatical en todos los puestos y en el perfil (el que se deduzca del nombre o de cómo habla la persona). Quita las funciones que no se deduzcan de lo dicho.
+- Disponibilidad: solo lo que la persona dijo sobre cuándo puede trabajar; los días de un voluntariado o de los estudios no son disponibilidad (quítala si no se dijo). "Lo que haga falta", "cuando sea", "cualquier horario" → "Total"; "inmediata" se mantiene (ej. "Inmediata, mañanas").
+- Prácticas: el puesto lleva "en prácticas" (ej. "Peluquera en prácticas").
+- Niveles oficiales de idioma (B1, B2, C1…) tal como se dijeron, nunca cambiados por "intermedio". La ESO es solo española: secundaria de otro país = "Educación secundaria (País)".
+- Si la persona subió de categoría (de peón a oficial de primera), el puesto es el más alto. Quita de las funciones y del perfil las tareas de dinero, gestión o documentación que no dijo (facturación, pagos, devoluciones, coordinar horarios) y las sanitarias (medicación, curas) si no las dijo. Un trabajo que ya está en la experiencia no se repite como voluntariado. Habilidades con su preposición ("Montaje de estructuras", nunca "Montaje estructuras").
+- Nunca subas la categoría de un puesto: un peón, oficial, camarero o limpiador no "supervisa", "coordina" ni "controla la calidad" salvo que lo dijera; cambia esas funciones por las tareas reales del oficio.
+- Fechas con signos raros ("201?", "20XX") o años inventados: quítalos y deja solo lo que se dijo. Si la persona dijo "desde 2010" sin fin, o "hasta ahora", el fin es la palabra de "actualidad", nunca el año actual.
+- Si los estudios tienen un título y un "centro" que es solo un país o "sin finalizar", pásalo al título: "Educación secundaria (Perú)", "Grado Medio en Electricidad, sin finalizar".
+- Cada función con artículos y redacción natural de CV ("Acompañar a la persona mayor a las citas médicas", nunca "Acompañar a señora mayor al médico").
 - No quites elementos de las listas.
 - Devuelve EXCLUSIVAMENTE el mismo JSON, con exactamente las mismas claves, sin texto antes ni después.`;
 
@@ -3304,14 +3338,31 @@ CV que debes revisar (JSON):
 ${JSON.stringify(resultado)}`;
 }
 
-// La revisión solo se acepta si conserva la forma del CV: mismas claves y listas que no
-// pierden elementos (puede recuperar como mucho dos que faltaban); si no, se usa el original
-function mismaForma(a, b){
-  if (!b || typeof b !== "object") return false;
-  return Object.keys(a).every(k => {
-    if (Array.isArray(a[k])) return Array.isArray(b[k]) && b[k].length >= a[k].length && b[k].length <= a[k].length + 2;
-    return typeof b[k] === typeof a[k];
-  });
+// La revisión se acepta CAMPO A CAMPO: antes, si cambiaba una sola lista (p. ej. quitaba
+// una habilidad inventada, que es lo que se le pide) se descartaba entera y el CV se quedaba
+// con los fallos del borrador ("Cuidora", "(Perú)" perdido; pruebas del 2-12-2026).
+// Cada campo de la revisión vale si tiene el tipo correcto y no pierde contenido:
+// - experiencia, estudios y cursos: ni menos elementos ni más de dos nuevos
+// - habilidades: puede quitar o añadir hasta dos, con un mínimo de cuatro
+// - cada trabajo revisado: con puesto y con 2 a 5 funciones de texto
+function fusionarRevision(a, b){
+  if (!b || typeof b !== "object" || Array.isArray(b)) return { cv: a, aceptados: [] };
+  const cv = { ...a }, aceptados = [];
+  const textos = l => Array.isArray(l) && l.every(x => typeof x === "string");
+  const trabajoValido = e => e && typeof e === "object" && typeof e.puesto === "string" && e.puesto.trim() &&
+    textos(e.funciones) && e.funciones.length >= 2 && e.funciones.length <= 5;
+  const estudioValido = e => e && typeof e === "object" && typeof e.titulo === "string" && e.titulo.trim();
+  for (const k of Object.keys(a)){
+    const va = a[k], vb = b[k];
+    let ok;
+    if (k === "habilidades") ok = textos(vb) && vb.length >= Math.min(4, va.length) && Math.abs(vb.length - va.length) <= 2;
+    else if (k === "experiencia") ok = Array.isArray(vb) && vb.length >= va.length && vb.length <= va.length + 2 && vb.every(trabajoValido);
+    else if (k === "estudios") ok = Array.isArray(vb) && vb.length >= va.length && vb.length <= va.length + 2 && vb.every(estudioValido);
+    else if (Array.isArray(va)) ok = textos(vb) && vb.length >= va.length && vb.length <= va.length + 2;
+    else ok = typeof vb === typeof va && !(typeof va === "string" && va.trim() && !vb.trim());
+    if (ok){ cv[k] = vb; aceptados.push(k); }
+  }
+  return { cv, aceptados };
 }
 
 async function revisarIdioma(resultado, datos){
@@ -3320,9 +3371,10 @@ async function revisarIdioma(resultado, datos){
     // Un solo intento y sin esperar si el servicio está saturado: la revisión mejora el CV,
     // pero la persona nunca debe esperar más ni ver un error por ella
     const revisado = await llamarIAUnaVez(PROMPT_REVISION, construirPromptRevision(resultado, idiomaCVDestino, datos), 0.2);
-    const valida = mismaForma(resultado, revisado);
-    console.info(valida ? "Revisión del idioma aplicada" : "Revisión descartada: cambió la forma del CV");
-    return valida ? revisado : resultado;
+    const { cv, aceptados } = fusionarRevision(resultado, revisado);
+    const rechazados = Object.keys(resultado).filter(k => !aceptados.includes(k));
+    console.info(rechazados.length ? `Revisión aplicada salvo: ${rechazados.join(", ")}` : "Revisión del idioma aplicada");
+    return cv;
   } catch(error){
     console.warn("Revisión del idioma no disponible:", error);
     return resultado;
@@ -3344,21 +3396,41 @@ PAUTAS DE TRADUCCIÓN (obligatorias, el CV va en ${nombreIdioma}):
 - Antes de responder, relee el CV entero y corrige cualquier palabra que haya quedado en español o en otro idioma.`;
 }
 
+// El proxy rechaza peticiones de más de 25.000 caracteres: si un dictado muy largo se pasa,
+// se quita la copia aparte de lo añadido al volver a grabar (ya va dentro del dictado)
+const MAX_PETICION = 24500;
 function construirPromptUsuario(datos){
+  const completo = construirPromptUsuarioCompleto(datos);
+  if (PROMPT_SISTEMA.length + completo.length <= MAX_PETICION || !(datos.anadido && datos.anadido.length)) return completo;
+  return construirPromptUsuarioCompleto({ ...datos, anadido: [] });
+}
+
+function construirPromptUsuarioCompleto(datos){
   // El CV se redacta directamente en el idioma elegido en la bienvenida, que puede no ser
   // el idioma en el que se ha hablado
   const nombreIdioma = IDIOMAS[idiomaCVDestino]?.ia || IDIOMAS[idiomaCVDestino]?.nombre || "español";
   const idiomaHablado = IDIOMAS[idiomaActual]?.ia || IDIOMAS[idiomaActual]?.nombre || nombreIdioma;
+  // Si se habla y se escribe en el mismo idioma (sobre todo castellano → castellano, el uso
+  // principal), sobran las pautas de traducción y de otros alfabetos: ~1.300 caracteres menos
+  // por CV (menos cupo, más rápido) y nada que distraiga al modelo
+  const mismoIdioma = idiomaActual === idiomaCVDestino;
+  const cabecera = mismoIdioma
+    ? `Redacta todo el CV en ${nombreIdioma}.
+
+El texto viene del reconocimiento de voz del móvil: no tiene puntuación y puede traer palabras mal reconocidas (sobre todo nombres de empresas, títulos y siglas: "la eso" = ESO, "grado medio de cocina", "Mercadona", "Eroski"), números dichos en letra, muletillas y frases repetidas. Corrige esos errores evidentes por el contexto, sin inventar nada; si no estás seguro de un nombre propio, déjalo tal como se dijo.${notasIdiomaCV(idiomaCVDestino)}${notasHabla(idiomaActual)}
+- Años y números dichos con palabras: conviértelos con cuidado (decenas y unidades) y comprueba que la cronología tenga sentido.
+- El email solo con caracteres latinos (a-z, 0-9, punto, guion).`
+    : null;
   return `Aquí están los textos en bruto, dictados por voz, recogidos en una entrevista de 4 pasos. Devuélvelos procesados.
 
-IMPORTANTE: Redacta TODO el contenido del CV (puestos, funciones, estudios, otros datos) en ${nombreIdioma}. No uses español si el idioma seleccionado es otro. Esto incluye las etiquetas <strong> de "otros_html" (Idiomas, Carnet de conducir, Vehículo propio, Disponibilidad…) y valores como "Sí"/"No": tradúcelos también al ${nombreIdioma}. Los ejemplos de este mensaje están en español solo como referencia de formato.
+${cabecera || `IMPORTANTE: Redacta TODO el contenido del CV (puestos, funciones, estudios, otros datos) en ${nombreIdioma}. No uses español si el idioma seleccionado es otro. Esto incluye las etiquetas <strong> de "otros_html" (Idiomas, Carnet de conducir, Vehículo propio, Disponibilidad…) y valores como "Sí"/"No": tradúcelos también al ${nombreIdioma}. Los ejemplos de este mensaje están en español solo como referencia de formato.
 
 La persona ha hablado en ${idiomaHablado}. Si es distinto de ${nombreIdioma}, traduce todo con naturalidad y vocabulario profesional al ${nombreIdioma}, sin cambiar los datos. Si un nombre propio (persona, ciudad, empresa) está escrito en un alfabeto distinto del que usa el ${nombreIdioma}, transcríbelo con su forma habitual en ese alfabeto (ej. 'مكرم عايد' → 'Makrem Ayed', 'سوسة، تونس' → 'Sousse, Túnez' para un CV en español).
 
 El texto viene del reconocimiento de voz del móvil: no tiene puntuación y puede traer palabras mal reconocidas (sobre todo nombres de empresas, títulos y siglas: "la eso" = ESO, "grado medio de cocina", "Mercadona", "Eroski"), números dichos en letra, muletillas y frases repetidas. Corrige esos errores evidentes por el contexto, sin inventar nada; si no estás seguro de un nombre propio, déjalo tal como se dijo. La persona puede hablar con acento o en una variante dialectal (por ejemplo, árabe marroquí o argelino) y mezclar palabras de otros idiomas (castellano, francés, inglés): entiéndelo todo y redacta solo en ${nombreIdioma}.${notasIdiomaCV(idiomaCVDestino)}${notasHabla(idiomaActual)}
 - Años y números dichos con palabras: conviértelos con cuidado (decenas y unidades) y comprueba que la cronología tenga sentido.
 - Nombre de la persona, empresas y email en el alfabeto del CV; el email siempre solo con caracteres latinos (a-z, 0-9, punto, guion), transcribiendo cada parte.
-- Títulos de otros países: su equivalente aproximado en el sistema español, escrito en el idioma del CV, con el país entre paréntesis (ej. en un CV en español: "Bachillerato (Liceo, Rumanía)"); si no lo terminó, añade "sin finalizar" (traducido).${REGLAS_CALIDAD}${idiomaCVDestino === "es" ? PUESTOS_EN_ESPANA : ""}${idiomaCVDestino !== "es" ? notasTraduccion(nombreIdioma) : ""}${idiomaCVDestino === "eu" ? NOTAS_EUSKERA : ""}${idiomaCVDestino === "pt" ? NOTAS_PORTUGUES : ""}
+- Títulos de otros países: su equivalente aproximado en el sistema español, escrito en el idioma del CV, con el país entre paréntesis (ej. en un CV en español: "Bachillerato (Liceo, Rumanía)"); si no lo terminó, añade "sin finalizar" (traducido).`}${REGLAS_CALIDAD}${hablaOtroIdioma() ? REGLAS_OTRO_IDIOMA : ""}${idiomaCVDestino === "es" ? (hablaOtroIdioma() ? PUESTOS_EN_ESPANA : PUESTOS_CASTELLANO) : ""}${idiomaCVDestino !== "es" && idiomaCVDestino !== "eu" ? notasTraduccion(nombreIdioma) : ""}${idiomaCVDestino === "eu" ? NOTAS_EUSKERA : ""}${idiomaCVDestino === "pt" ? NOTAS_PORTUGUES : ""}
 
 PASO 1 — Datos personales (nombre, teléfono, email, ciudad/ubicación), tal como se dijeron:
 """${datos.datosPersonales || "(no se ha dicho nada)"}"""
@@ -3407,6 +3479,7 @@ Devuelve EXCLUSIVAMENTE un objeto JSON válido, sin texto antes ni después, sin
 }
 Reglas estrictas:
 - Año actual: ${new Date().getFullYear()} (solo para calcular; un trabajo que sigue "hasta ahora" nunca termina en este año: se escribe con la palabra de "actualidad" del idioma del CV). Si el perfil menciona años de experiencia, súmalos exactamente con los periodos de TODOS los trabajos ("hasta ahora" = año actual; ej. 2017–2020 y 2021–${new Date().getFullYear()} = ${3 + new Date().getFullYear() - 2021} años); si no puedes calcularlo con seguridad, no pongas ninguna cifra.
+- Cada función tiene entre 6 y 14 palabras, también cuando la persona lo dijo muy breve: nunca dos o tres palabras sueltas ("Limpiar oficinas" → "Limpiar y ordenar despachos, aseos y zonas comunes de oficinas"; "Atender necesidades diarias" → "Acompañar a la persona usuaria en las actividades de la vida diaria"). Con artículos y redacción natural ("Acompañar a la persona mayor a las citas médicas", nunca "Acompañar a señora mayor al médico").
 - "habilidades" nunca puede quedar vacío si hay experiencia o estudios. Ninguna habilidad puede suponer una máquina, permiso, programa o certificado que la persona no haya dicho (carretilla, grúa, Excel, manipulador de alimentos…), ni el perfil puede atribuirle tareas que no dijo (coordinar equipos, dirigir…).
 - Nunca escribas "(sin especificar)", "N/A", "desconocido" ni similares: si no se dijo un dato, deja solo lo que se sepa o la cadena vacía.
 - La disponibilidad se escribe con lo que se dijo (ej. "Total", "Mañanas", "Fines de semana", traducido), nunca solo "Sí".
@@ -3684,7 +3757,7 @@ const GLOSARIO_DARIJA = [
   [/^(نتواياج|ميناج)$/, "limpieza"], [/^(شمبرات|شامبرات|شومبرات)$/, "habitaciones"], [/^ماصون$/, "albañil"],
   [/^بلومبيي$/, "fontanero"], [/^(إليكتريسيان|اليكتريسيان)$/, "electricista"], [/^شوفور$/, "conductor"],
   [/^ريبونيدور$/, "reponedor"], [/^بيرمي$/, "carnet de conducir"], [/^(طوموبيل|طونوبيل)$/, "coche"],
-  [/^بلاستيك$/, "invernaderos"], [/^ريسطورا$/, "restaurante"], [/^أوطيل$/, "hotel"], [/^كوزينة$/, "cocina"],
+  [/^بلاستيك$/, "invernaderos"], [/^(شوية|شويا|شوي)$/, "un poco = nivel básico"], [/^ريسطورا$/, "restaurante"], [/^أوطيل$/, "hotel"], [/^كوزينة$/, "cocina"],
   // Nombres de empresa españoles dichos en árabe ("كونستروكسيونيس أوريبي" salió "Constructions Europe")
   [/^(كونستروكسيون|كونستروكسيونيس|كونسطروكسيون|كونسطروكسيونيس)$/, "Construcciones"], [/^(طرانسبورطيس|ترانسبورتيس)$/, "Transportes"],
   [/^(ليمبيزاس|ليمبييزاس)$/, "Limpiezas"], [/^(إمبريسا|امبريسا)$/, "empresa"],
@@ -3713,8 +3786,44 @@ function prepararDictado(texto){
   if (!texto) return texto;
   const t = idiomaActual === "ar" ? glosarioDarija(anosArabesACifras(texto))
           : idiomaActual === "eu" ? numerosVascosACifras(texto)
-          : numerosEnCifras(texto);  // castellano (en otros idiomas no cambia nada)
-  return unirTelefonos(t);
+          : emailHablado(numerosEnCifras(texto));  // castellano (en otros idiomas no cambia nada)
+  return telefonoCorregido(unirTelefonos(t.replace(/(^|\s)(?:más|\+)\s?34(?=\s+[6789]\d)/gi, "$1+34")));
+}
+
+// Email dictado en castellano ("naiara punto lopez cero tres arroba gmail punto com"): se
+// escribe ya como email (naiara.lopez03@gmail.com) para que la IA no tenga que adivinarlo.
+// La parte de antes de "arroba" empieza tras "es", "correo", "email"… (máximo 6 palabras);
+// la de después termina en la extensión (com, es, net…)
+const PALABRAS_ANTES_EMAIL = /^(es|correo|email|e-?mail|mail|electr[oó]nico|mi|el|y|:)$/i;
+const EXTENSIONES_EMAIL = /^(com|es|net|org|eus|cat|eu|info|fr|pt|it|de|uk)$/i;
+function emailHablado(texto){
+  if (!texto || !/\barroba\b/i.test(texto)) return texto;
+  const palabras = texto.split(/\s+/);
+  const i = palabras.findIndex(w => /^arroba$/i.test(w));
+  let ini = i;
+  while (ini > 0 && i - ini < 6 && !PALABRAS_ANTES_EMAIL.test(palabras[ini - 1])) ini--;
+  let fin = i + 1, visto = false;
+  while (fin < palabras.length && fin - i <= 8){
+    const w = palabras[fin];
+    if (visto && EXTENSIONES_EMAIL.test(w) && /^punto$/i.test(palabras[fin - 1])){ fin++; if (!/^punto$/i.test(palabras[fin] || "")) break; continue; }
+    if (/^punto$/i.test(w)) visto = true;
+    fin++;
+  }
+  if (ini === i || !visto) return texto;  // sin nombre o sin dominio: mejor que lo resuelva la IA
+  const parte = ws => ws.join(" ")
+    .replace(/\s*\bpunto\b\s*/gi, ".").replace(/\s*\bguion bajo\b\s*/gi, "_").replace(/\s*\bguion\b\s*/gi, "-")
+    .replace(/\s+/g, "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const email = parte(palabras.slice(ini, i)) + "@" + parte(palabras.slice(i + 1, fin));
+  if (!/^[a-z0-9._-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(email)) return texto;
+  return [...palabras.slice(0, ini), email, ...palabras.slice(fin)].join(" ");
+}
+
+// "688 123 456 no perdona es 688 123 465": la IA dejaba los dos números en el CV.
+// Si entre dos teléfonos hay una palabra de corrección, vale el último
+const PALABRAS_CORRECCION = /(^|\s)(no|perd[oó]n|perdona|perdone|me he equivocado|me equivoqu[eé]|mejor|corrijo|digo|sorry|non|pardon|لا|ماشي|سمح|ez|barkatu)(?=\s|$)/i;
+function telefonoCorregido(texto){
+  return texto.replace(/(\+34 )?[6789]\d{2} \d{3} \d{3}((?:\s+[^\s\d]+){1,6}?)\s+(?=(\+34 )?[6789]\d{2} \d{3} \d{3})/g,
+    (m, pre, medio) => PALABRAS_CORRECCION.test(medio) ? "" : m);
 }
 
 // Teléfonos españoles siempre agrupados igual: 612 345 678 (con +34 delante si se dijo)
@@ -3726,6 +3835,95 @@ function formatearTelefono(t){
   return (m[1] ? "+34 " : "") + m[2].slice(0, 3) + " " + m[2].slice(3, 6) + " " + m[2].slice(6);
 }
 
+// "El graduado escolar" salía a veces como ESO (es otro título, de la EGB). Si se dictó
+// Graduado Escolar y no se dijo ESO, el título ESO del CV se cambia por el que se dijo
+function titulosAntiguos(resultado, datos){
+  if (!resultado || idiomaCVDestino !== "es") return resultado;
+  const dicho = normalizarCV(datos && datos.estudios);
+  if (!/graduado escolar/.test(dicho) || /\beso\b|secundaria obligatoria/.test(dicho)) return resultado;
+  (resultado.estudios || []).forEach(e => {
+    if (/\bESO\b|Secundaria Obligatoria/i.test(e.titulo || "")) e.titulo = "Graduado Escolar (EGB)";
+  });
+  return resultado;
+}
+
+// Pulido final del CV en castellano, sin IA: arregla detalles de forma que la IA deja a
+// veces y que no merecen gastar otra petición (pruebas del 1 y 2-12-2026)
+const PAISES_ESTUDIOS = /^(perú|peru|colombia|ecuador|bolivia|venezuela|argentina|chile|uruguay|paraguay|méxico|mexico|honduras|nicaragua|guatemala|el salvador|cuba|república dominicana|brasil|marruecos|argelia|túnez|tunez|senegal|gambia|mali|malí|ghana|nigeria|guinea|mauritania|siria|pakistán|pakistan|ucrania|rusia|georgia|rumanía|rumania|moldavia|bulgaria|portugal|francia|china)$/i;
+function pulirCVCastellano(resultado, datos){
+  if (!resultado || idiomaCVDestino !== "es") return resultado;
+  const anioActual = String(new Date().getFullYear());
+  const dichoExperiencia = String(datos && datos.experiencia || "");
+  // Ascenso en la misma empresa partido en dos trabajos sin funciones propias ("Peón" y "Oficial"
+  // en Construcciones Arrieta, el segundo vacío o con las mismas tareas): se junta en uno con el
+  // puesto más reciente y todas las fechas
+  const exp = resultado.experiencia;
+  const finDe = t => /actualidad/i.test(t) ? 9999 : Math.max(0, ...(String(t || "").match(/\d{4}/g) || []).map(Number));
+  if (Array.isArray(exp)) for (let i = exp.length - 1; i >= 0; i--) {
+    const e = exp[i];
+    if (!e || typeof e !== "object" || !String(e.empresa || "").trim()) continue;
+    const j = exp.findIndex((o, k) => k !== i && o && typeof o === "object" && normalizarCV(String(o.empresa || "")) === normalizarCV(String(e.empresa)));
+    if (j < 0) continue;
+    const suyas = new Set((exp[j].funciones || []).map(f => normalizarCV(String(f))));
+    if (!(e.funciones || []).every(f => suyas.has(normalizarCV(String(f))))) continue;
+    const anios = [e.fechas, exp[j].fechas].join(" ").match(/\d{4}/g) || [];
+    const sigue = /actualidad/i.test(String(e.fechas) + String(exp[j].fechas));
+    const ini = anios.length ? String(Math.min(...anios)) : "", fin = sigue ? "actualidad" : (anios.length ? String(Math.max(...anios)) : "");
+    const iniDe = t => Math.min(9999, ...(String(t || "").match(/\d{4}/g) || []).map(Number));
+    const masReciente = finDe(e.fechas) > finDe(exp[j].fechas) || (finDe(e.fechas) === finDe(exp[j].fechas) && iniDe(e.fechas) > iniDe(exp[j].fechas));
+    if (masReciente && String(e.puesto || "").trim()) exp[j].puesto = e.puesto;
+    if (ini) exp[j].fechas = fin && fin !== ini ? `${ini}–${fin}` : ini;
+    exp.splice(i, 1);
+  }
+  // "Disponibilidad inmediata" dicha y perdida en el CV ("Disponibilidad: Mañanas")
+  if (typeof resultado.otros_html === "string" && /(disponibilidad|incorporacion) inmediata|incorporarme (ya|ahora|inmediatamente)/.test(normalizarCV(datos && datos.otros)))
+    resultado.otros_html = resultado.otros_html.replace(/(<strong>\s*Disponibilidad:?\s*<\/strong>:?)\s*(?!Total|Inmediata)([^<\s][^<]*)/i,
+      (m, et, valor) => /inmediat/i.test(valor) ? m : `${et} Inmediata, ${valor.trim().charAt(0).toLowerCase()}${valor.trim().slice(1)}`);
+  // La ciudad donde vive puesta como empresa ("Santurtzi" en limpieza por horas, con qwen):
+  // si esa palabra solo se dijo en los datos personales y no al contar los trabajos, no es la empresa
+  const dichoPersonal = normalizarCV(datos && datos.datosPersonales);
+  const dichoTrabajos = normalizarCV(dichoExperiencia);
+  (resultado.experiencia || []).forEach(e => {
+    const emp = normalizarCV(String(e && e.empresa || "")).trim();
+    if (emp.length > 2 && dichoPersonal.includes(emp) && !dichoTrabajos.includes(emp)) e.empresa = "";
+  });
+  const vistas = new Set();
+  (resultado.experiencia || []).forEach(e => {
+    if (!e || typeof e !== "object") return;
+    // "2020 - 2024", "2020 – 2024" → "2020–2024" (todas las fechas iguales)
+    if (typeof e.fechas === "string") {
+      e.fechas = e.fechas.replace(/\s*[-–—]\s*/g, "–").replace(/–\s*actualidad/i, "–actualidad");
+      // Un trabajo que sigue no termina en el año actual: si la persona no dijo ese año, es "actualidad"
+      const fin = e.fechas.match(/–(\d{4})$/);
+      if (fin && fin[1] === anioActual && !dichoExperiencia.includes(anioActual)) e.fechas = e.fechas.replace(/\d{4}$/, "actualidad");
+    }
+    if (typeof e.fechas === "string") e.fechas = e.fechas.replace(/^(\d{4})–\1$/, "$1");   // "2019–2019" → "2019"
+    // Funciones: mayúscula inicial, sin punto final y sin repetir la misma frase en dos trabajos
+    // (si quitarlas dejara el trabajo con menos de 2, se dejan: un trabajo no puede quedar vacío)
+    if (Array.isArray(e.funciones)) {
+      const limpias = e.funciones
+        .map(f => limpiarTextoIA(String(f || "")).replace(/\.+$/, ""))
+        .map(f => f.charAt(0).toUpperCase() + f.slice(1))
+        .filter((f, i, a) => f && a.findIndex(g => normalizarCV(g) === normalizarCV(f)) === i);
+      const nuevas = limpias.filter(f => !vistas.has(normalizarCV(f)));
+      e.funciones = (nuevas.length >= 2 ? nuevas : limpias).slice(0, 4);
+      e.funciones.forEach(f => vistas.add(normalizarCV(f)));
+    }
+  });
+  (resultado.estudios || []).forEach(e => {
+    if (!e || typeof e !== "object" || typeof e.titulo !== "string") return;
+    const centro = String(e.centro || "").trim();
+    // "sin finalizar" o el país puestos como centro van en el título
+    if (/^sin finalizar$/i.test(centro)) { if (!/sin finalizar/i.test(e.titulo)) e.titulo += ", sin finalizar"; e.centro = ""; }
+    else if (PAISES_ESTUDIOS.test(centro) && !e.titulo.includes("(")) {
+      e.titulo = e.titulo.replace(/,?\s*sin finalizar$/i, "") + ` (${centro})` + (/sin finalizar/i.test(e.titulo) ? ", sin finalizar" : "");
+      e.centro = "";
+    }
+    if (/^ESO$/i.test(e.titulo.trim())) e.titulo = "Educación Secundaria Obligatoria (ESO)";
+  });
+  return resultado;
+}
+
 // Red de seguridad tras la IA: en un CV que no es en árabe no puede quedar texto en letras
 // árabes (salió "شركة كونستروكسيونيس أوريبي" como empresa); se quita ese trozo
 function limpiarAlfabetoAjeno(resultado){
@@ -3735,7 +3933,11 @@ function limpiarAlfabetoAjeno(resultado){
     : s;
   ["nombre", "ubicacion", "perfil"].forEach(k => { resultado[k] = fuera(resultado[k]); });
   (resultado.experiencia || []).forEach(e => { ["puesto", "empresa", "fechas"].forEach(k => { e[k] = fuera(e[k]); }); e.funciones = (e.funciones || []).map(fuera).filter(Boolean); });
-  (resultado.estudios || []).forEach(e => { ["titulo", "centro"].forEach(k => { e[k] = fuera(e[k]); }); });
+  (resultado.estudios || []).forEach(e => {
+    ["titulo", "centro"].forEach(k => { e[k] = fuera(e[k]); });
+    // Un año puesto como centro ("centro": "2011") va al año
+    if (typeof e.centro === "string" && /^\d{4}$/.test(e.centro.trim())) { if (!String(e["año"] || "").trim()) e["año"] = e.centro.trim(); e.centro = ""; }
+  });
   resultado.formacion_complementaria = (resultado.formacion_complementaria || []).map(fuera).filter(Boolean);
   resultado.habilidades = (resultado.habilidades || []).map(fuera).filter(Boolean);
   // En España el puesto es "Peón", no "Obrero" (la IA lo seguía poniendo a veces)
@@ -3802,6 +4004,8 @@ function generarCV(){
     .then(resultado => revisarIdioma(resultado, datos))
     .then(resultado => {
       limpiarAlfabetoAjeno(resultado);
+      titulosAntiguos(resultado, datos);
+      pulirCVCastellano(resultado, datos);
       // Si un trabajo se queda sin empresa (la IA la escribió en otro alfabeto y se ha quitado),
       // se recupera la que tenía ese mismo trabajo en el CV anterior
       if (cvSegunIA) (resultado.experiencia || []).forEach(e => {
@@ -3894,6 +4098,8 @@ function filtrarOtrosHTML(html){
   const PATRONES_NEGATIVOS = [
     /:\s*(no\b|ninguno|ninguna|n\/a|no\s+posee|no\s+tiene|no\s+aplica|no\s+disponible|sin\s+información|-)\s*$/i,
     /^(no\s+posee|no\s+tiene|no\s+aplica|n\/a|ninguno|ninguna|sin\s+datos)$/i,
+    // Etiqueta sin nada detrás ("Idiomas:")
+    /^[^:：]{1,40}[:：]\s*$/,
     // "Disponibilidad: Sí" no dice nada (la IA lo pone aunque se dijera "a jornada completa")
     /^(disponib|availab|eskuragarri|dyspozycyj|verfügbar|التوفر|可工作|勤務可能|графік|удобный)[^:：]*[:：]\s*(sí|si|yes|bai|oui|ja|tak|da|نعم|有|あり|так|да)\s*[.。]?\s*$/i,
     // El mismo "No" en los demás idiomas del CV (en árabe salía «سيارة خاصة: لا»)
@@ -3926,9 +4132,14 @@ function filtrarOtrosHTML(html){
   if (idiomaCVDestino === "es") div.querySelectorAll("li").forEach(li => {
     const ultimo = li.lastChild;
     if (/disponib/i.test(li.textContent) && ultimo && ultimo.nodeType === Node.TEXT_NODE &&
-        /^\s*(en )?cualquier (momento|hora|horario|turno)|^\s*lo que haga falta|^\s*cuando sea|^\s*siempre\s*$/i.test(ultimo.nodeValue)){
+        (/^\s*(en )?cualquier (momento|hora|horario|turno)|^\s*lo que haga falta|^\s*cuando sea|^\s*siempre\s*$/i.test(ultimo.nodeValue) ||
+         /\btotal\b|lo que haga falta|cuando sea|cualquier (momento|hora|horario|turno)/i.test(ultimo.nodeValue))){
+      // "Mañanas, tardes, total" → "Total" (lo que haga falta incluye lo demás)
       ultimo.nodeValue = " Total";
     }
+    // Niveles de idioma: "Inglés medio" → "Inglés intermedio"
+    if (/idioma/i.test(li.textContent) && ultimo && ultimo.nodeType === Node.TEXT_NODE)
+      ultimo.nodeValue = ultimo.nodeValue.replace(/\b(nivel )?medio\b/gi, "intermedio");
   });
 
   // Carnet: la IA a veces escribe la categoría delante ("B Sí"): se deja como "Sí (B)"
@@ -4591,6 +4802,10 @@ async function descargarHojaComoPDF(elemento, nombreArchivo){
     ".pista-edicion::after{display:none!important;}" +
     "[contenteditable]{outline:none!important;}" +
     ".html2pdf__container *{animation:none!important;transition:none!important;}" +
+    // html2pdf centra su caja (margin:auto) en la ventana: en pantallas anchas quedaba en una
+    // x con decimales y la captura salía desplazada, con una franja blanca a la izquierda.
+    // Pegada arriba a la izquierda y con el ancho de la hoja, la captura empieza justo en ella
+    `.html2pdf__container{margin:0!important;left:0!important;right:auto!important;width:${PDF_ANCHO_PX}px!important;}` +
     "* {-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}";
   document.head.appendChild(estiloTemp);
 
@@ -4750,6 +4965,7 @@ function volcarCorreccionEnBasico(editable){
 // guarda el PDF en el móvil (window.Android). En un navegador normal se invita a instalarla.
 // =============================================================================
 const EN_APP = !!window.Android;
+if (EN_APP) document.getElementById("pie-valorar").classList.remove("hidden");
 
 function mostrarModalApp(){
   document.getElementById("modal-app").classList.remove("hidden");
