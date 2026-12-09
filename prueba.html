@@ -3884,6 +3884,12 @@ function pulirCVCastellano(resultado, datos){
   if (typeof resultado.otros_html === "string" && /(disponibilidad|incorporacion) inmediata|incorporarme (ya|ahora|inmediatamente)/.test(normalizarCV(datos && datos.otros)))
     resultado.otros_html = resultado.otros_html.replace(/(<strong>\s*Disponibilidad:?\s*<\/strong>:?)\s*(?!Total|Inmediata)([^<\s][^<]*)/i,
       (m, et, valor) => /inmediat/i.test(valor) ? m : `${et} Inmediata, ${valor.trim().charAt(0).toLowerCase()}${valor.trim().slice(1)}`);
+  // Perfil: la IA escribió «Disponible e inmediata.» (prueba del 9-12-2026 con «disponibilidad
+  // inmediata» dicho): al empezar frase, «Disponibilidad inmediata»; en mitad, «con disponibilidad inmediata»
+  if (typeof resultado.perfil === "string")
+    resultado.perfil = resultado.perfil
+      .replace(/(^|[.!]\s+)disponib(?:le|ilidad) (?:e|y) inmediat[ao]\b/gi, "$1Disponibilidad inmediata")
+      .replace(/\b(?:y )?disponib(?:le|ilidad) (?:e|y) inmediat[ao]\b/g, "con disponibilidad inmediata");
   // La ciudad donde vive puesta como empresa ("Santurtzi" en limpieza por horas, con qwen):
   // si esa palabra solo se dijo en los datos personales y no al contar los trabajos, no es la empresa
   const dichoPersonal = normalizarCV(datos && datos.datosPersonales);
